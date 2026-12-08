@@ -1,0 +1,62 @@
+/* Timeline: a vertical list of events. Use a real <ol> so order is exposed
+   to assistive technology. <span class="cui-timeline__marker" aria-hidden="true">. */
+
+.cui-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cui-timeline__item {
+  position: relative;
+  display: flex;
+  gap: var(--cui-space-5);
+  padding-bottom: var(--cui-space-6);
+  padding-left: var(--cui-space-2);
+}
+
+.cui-timeline__item::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--cui-space-2) + 5px);
+  top: 1.6rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--cui-border);
+}
+
+.cui-timeline__item:last-child::before {
+  display: none;
+}
+
+.cui-timeline__marker {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  margin-top: 0.5rem;
+  border-radius: 50%;
+  background: var(--cui-color-yellow);
+  border: 2px solid var(--cui-primary);
+  z-index: 1;
+}
+
+.cui-timeline__date {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cui-text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.cui-timeline__title {
+  font-size: 1.8rem;
+  margin: 0 0 0.4rem;
+}
+
+.cui-timeline__text {
+  margin: 0;
+  color: var(--cui-text-muted);
+  font-size: 1.4rem;
+}

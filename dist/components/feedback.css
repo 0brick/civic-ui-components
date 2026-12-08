@@ -1,0 +1,379 @@
+/* ==========================================================================
+   Feedback: Badge, Alert, Progress, Spinner, Status dot, Toast.
+   ========================================================================== */
+
+/* ---- Badge ---- */
+
+.cui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--cui-radius-sm);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+}
+
+.cui-badge--pill {
+  border-radius: var(--cui-radius-pill);
+}
+
+.cui-badge--neutral {
+  background: var(--cui-bg-muted);
+  color: var(--cui-text);
+}
+.cui-badge--primary {
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+}
+.cui-badge--accent {
+  background: var(--cui-accent);
+  color: var(--cui-accent-contrast);
+}
+.cui-badge--info {
+  background: var(--cui-info-bg);
+  color: var(--cui-info-text);
+}
+.cui-badge--success {
+  background: var(--cui-success-bg);
+  color: var(--cui-success-text);
+}
+.cui-badge--warning {
+  background: var(--cui-warning-bg);
+  color: var(--cui-warning-text);
+}
+.cui-badge--danger {
+  background: var(--cui-danger-bg);
+  color: var(--cui-danger-text);
+}
+.cui-badge--outline {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--cui-text);
+}
+
+/* ---- Alert ----
+   role="status" for info/success/neutral, role="alert" for warning/danger.
+   The variant is also said in words (visually hidden prefix), not only by
+   colour and icon. */
+
+.cui-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cui-space-3);
+  padding: var(--cui-space-4);
+  border-radius: var(--cui-radius-md);
+  border: 1.5px solid transparent;
+  border-left-width: 4px;
+  font-size: 1.4rem;
+  line-height: 1.55;
+}
+
+.cui-alert__icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.cui-alert__title {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+}
+
+.cui-alert__text {
+  flex: 1;
+}
+.cui-alert__text > :last-child {
+  margin-bottom: 0;
+}
+
+.cui-alert__close {
+  margin: -0.4rem -0.4rem -0.4rem auto;
+  flex-shrink: 0;
+}
+
+.cui-alert--info {
+  background: var(--cui-info-bg);
+  border-color: var(--cui-color-teal);
+  color: var(--cui-info-text);
+}
+.cui-alert--success {
+  background: var(--cui-success-bg);
+  border-color: var(--cui-color-success);
+  color: var(--cui-success-text);
+}
+.cui-alert--warning {
+  background: var(--cui-warning-bg);
+  border-color: var(--cui-color-warning);
+  color: var(--cui-warning-text);
+}
+.cui-alert--danger {
+  background: var(--cui-danger-bg);
+  border-color: var(--cui-color-danger);
+  color: var(--cui-danger-text);
+}
+.cui-alert--neutral {
+  background: var(--cui-bg-subtle);
+  border-color: var(--cui-border);
+  color: var(--cui-text);
+}
+
+/* ---- Progress bar ----
+   <div class="cui-progress" role="progressbar" aria-valuenow="40"
+        aria-valuemin="0" aria-valuemax="100" aria-label="Upload">
+     <div class="cui-progress__bar cui-progress__bar--primary" style="width:40%"></div>
+   </div> */
+
+.cui-progress-wrap {
+  width: 100%;
+}
+
+.cui-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+/* The track's outline shows where 100 % is; fills keep 3:1 against it. */
+.cui-progress {
+  width: 100%;
+  height: 1.2rem;
+  background: var(--cui-bg-muted);
+  border: 1px solid var(--cui-border-control);
+  border-radius: var(--cui-radius-pill);
+  overflow: hidden;
+}
+
+.cui-progress__bar {
+  height: 100%;
+  border-radius: var(--cui-radius-pill);
+  transition: width var(--cui-duration-slow) var(--cui-ease);
+}
+
+.cui-progress__bar--primary {
+  background: var(--cui-primary);
+}
+.cui-progress__bar--accent {
+  background: var(--cui-accent);
+  box-shadow: inset 0 0 0 1px var(--cui-accent-contrast);
+}
+.cui-progress__bar--success {
+  background: var(--cui-text-success);
+}
+.cui-progress__bar--warning {
+  background: var(--cui-text-warning);
+}
+.cui-progress__bar--danger {
+  background: var(--cui-text-danger);
+}
+
+.cui-progress__bar--striped {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.25) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.25) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1.6rem 1.6rem;
+}
+
+/* ---- Spinner ----
+   role="status" with visually hidden text, so it is announced once. */
+
+.cui-spinner {
+  display: inline-block;
+  border-radius: 50%;
+  border: 3px solid var(--cui-bg-muted);
+  border-top-color: var(--cui-color-teal);
+  animation: cui-spin 0.7s linear infinite;
+}
+
+.cui-spinner--sm {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-width: 2px;
+}
+.cui-spinner--md {
+  width: 2.8rem;
+  height: 2.8rem;
+}
+.cui-spinner--lg {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-width: 4px;
+}
+
+@keyframes cui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cui-spinner {
+    animation-duration: 1.4s;
+  }
+}
+
+/* ---- Status dot ----
+   <span class="cui-status-dot">
+     <span class="cui-status-dot__dot cui-status-dot__dot--online" aria-hidden="true"></span>
+     <span class="cui-status-dot__label">Online</span>
+   </span> */
+
+.cui-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.4rem;
+  color: var(--cui-text);
+}
+
+.cui-status-dot__dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--cui-color-grey-500);
+}
+
+.cui-status-dot__dot--pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.4;
+  animation: cui-status-pulse 1.8s ease-out infinite;
+}
+
+.cui-status-dot__dot--neutral {
+  background: var(--cui-color-grey-500);
+}
+.cui-status-dot__dot--online,
+.cui-status-dot__dot--success {
+  background: var(--cui-color-success);
+}
+.cui-status-dot__dot--offline {
+  background: var(--cui-color-grey-300);
+}
+.cui-status-dot__dot--busy,
+.cui-status-dot__dot--danger {
+  background: var(--cui-color-danger);
+}
+.cui-status-dot__dot--away,
+.cui-status-dot__dot--warning {
+  background: var(--cui-color-warning);
+}
+
+@keyframes cui-status-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cui-status-dot__dot--pulse::after {
+    animation: none;
+  }
+}
+
+/* ---- Toast ----
+   Rendered by CivicUI.toast() into a container. The regions are always in
+   the DOM (aria-live), so inserted toasts are actually announced. */
+
+.cui-toast-container {
+  position: fixed;
+  z-index: var(--cui-z-toast);
+  padding: var(--cui-space-4);
+  pointer-events: none;
+}
+
+.cui-toast-container--top-right {
+  top: 0;
+  right: 0;
+}
+.cui-toast-container--top-left {
+  top: 0;
+  left: 0;
+}
+.cui-toast-container--bottom-right {
+  bottom: 0;
+  right: 0;
+}
+.cui-toast-container--bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.cui-toast-region {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-2);
+}
+
+.cui-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cui-space-3);
+  min-width: 280px;
+  max-width: 380px;
+  padding: var(--cui-space-3) var(--cui-space-3) var(--cui-space-3) var(--cui-space-4);
+  background: var(--cui-surface-raised);
+  border-left: 4px solid var(--cui-color-teal);
+  border-radius: var(--cui-radius-md);
+  box-shadow: var(--cui-shadow-lg);
+  font-size: 1.35rem;
+  pointer-events: auto;
+  animation: cui-toast-in var(--cui-duration-slow) var(--cui-ease);
+}
+
+.cui-toast__title {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+}
+
+.cui-toast__body {
+  flex: 1;
+}
+
+.cui-toast--success {
+  border-left-color: var(--cui-color-success);
+}
+.cui-toast--warning {
+  border-left-color: var(--cui-color-warning);
+}
+.cui-toast--danger {
+  border-left-color: var(--cui-color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cui-toast {
+    animation: none;
+  }
+}
+
+@keyframes cui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

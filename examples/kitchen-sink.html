@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Civic UI Components — Muster</title>
+    <meta
+      name="description"
+      content="Framework-agnostische, barrierefreie Komponenten von Civic UI: reines CSS mit kleinen HTML-Mustern."
+    />
+    <link rel="stylesheet" href="../dist/civic-ui.css" />
+    <script src="../dist/civic-ui.global.js" defer></script>
+  </head>
+  <body>
+    <a class="cui-skip-link" href="#main">Zum Inhalt springen</a>
+
+    <header class="cui-section cui-section--dark">
+      <div class="cui-container">
+        <span class="cui-eyebrow">Civic UI Components</span>
+        <h1>Barrierefreie Bausteine für öffentliche Websites</h1>
+        <p class="cui-lead">
+          Dasselbe Design-System wie Civic UI, aber framework-agnostisch: reines CSS, semantisches HTML und eine
+          kleine Vanilla-JS-Schicht für die interaktiven Teile.
+        </p>
+        <div class="cui-cluster">
+          <button class="cui-btn cui-btn--accent cui-btn--md" type="button" data-cui-modal-open="demo-modal">
+            Dialog öffnen
+          </button>
+          <button
+            class="cui-btn cui-btn--outline cui-btn--md"
+            type="button"
+            data-cui-color-mode-toggle
+            aria-pressed="false"
+          >
+            Dunkles Design
+          </button>
+          <button
+            class="cui-btn cui-btn--ghost cui-btn--md"
+            type="button"
+            onclick="CivicUI.toast({ title: 'Gespeichert', message: 'Ihre Angaben wurden übernommen.', variant: 'success' })"
+          >
+            Toast anzeigen
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Buttons & badges -->
+      <section class="cui-section" aria-labelledby="buttons-title">
+        <div class="cui-container">
+          <h2 id="buttons-title">Buttons und Badges</h2>
+          <div class="cui-cluster">
+            <button class="cui-btn cui-btn--primary cui-btn--md" type="button">Primär</button>
+            <button class="cui-btn cui-btn--accent cui-btn--md" type="button">Akzent</button>
+            <button class="cui-btn cui-btn--quaternary cui-btn--md" type="button">Sekundär</button>
+            <button class="cui-btn cui-btn--outline cui-btn--md" type="button">Outline</button>
+            <button class="cui-btn cui-btn--ghost cui-btn--md" type="button">Ghost</button>
+            <button class="cui-btn cui-btn--danger cui-btn--md" type="button">Löschen</button>
+            <button class="cui-btn cui-btn--primary cui-btn--md" type="button" disabled>Deaktiviert</button>
+            <button
+              class="cui-btn cui-btn--primary cui-btn--icon-only cui-btn--md"
+              type="button"
+              aria-label="Einstellungen öffnen"
+            >
+              <svg class="cui-btn__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+                <circle cx="10" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path
+                  d="M10 2v3m0 10v3M2 10h3m10 0h3M4.3 4.3l2.1 2.1m7.2 7.2l2.1 2.1m0-11.4l-2.1 2.1M6.4 13.6l-2.1 2.1"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div class="cui-cluster" style="margin-top: var(--cui-space-5)">
+            <span class="cui-badge cui-badge--neutral">Neutral</span>
+            <span class="cui-badge cui-badge--primary">Primär</span>
+            <span class="cui-badge cui-badge--accent">Akzent</span>
+            <span class="cui-badge cui-badge--info cui-badge--pill">In Arbeit</span>
+            <span class="cui-badge cui-badge--success cui-badge--pill">Erledigt</span>
+            <span class="cui-badge cui-badge--warning">Prüfen</span>
+            <span class="cui-badge cui-badge--danger">Fehler</span>
+            <span class="cui-badge cui-badge--outline">Outline</span>
+          </div>
+
+          <div class="cui-btn-group" role="group" aria-label="Ansicht umschalten" style="margin-top: var(--cui-space-5)">
+            <button class="cui-btn cui-btn--outline cui-btn--sm" type="button" aria-pressed="true">Liste</button>
+            <button class="cui-btn cui-btn--outline cui-btn--sm" type="button" aria-pressed="false">Kacheln</button>
+            <button class="cui-btn cui-btn--outline cui-btn--sm" type="button" aria-pressed="false">Kalender</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alerts -->
+      <section class="cui-section cui-section--subtle" aria-labelledby="alerts-title">
+        <div class="cui-container">
+          <h2 id="alerts-title">Hinweise</h2>
+          <div class="cui-stack">
+            <div class="cui-alert cui-alert--info" role="status">
+              <span class="cui-alert__icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="20" height="20">
+                  <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M10 9v5M10 6h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </span>
+              <div class="cui-alert__body">
+                <p class="cui-alert__title"><span class="cui-visually-hidden">Hinweis: </span>Neue Öffnungszeiten</p>
+                <div class="cui-alert__text">
+                  <p>Ab Montag ist das Bürgeramt bis 18 Uhr geöffnet.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="cui-alert cui-alert--warning" role="alert">
+              <span class="cui-alert__icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="20" height="20">
+                  <path
+                    d="M10 2l9 16H1L10 2zM10 8v4M10 15h.01"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <div class="cui-alert__body">
+                <p class="cui-alert__title"><span class="cui-visually-hidden">Warnung: </span>Antrag unvollständig</p>
+                <div class="cui-alert__text">
+                  <p>Bitte reichen Sie die fehlende Meldebescheinigung nach.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="cui-alert cui-alert--success" role="status">
+              <span class="cui-alert__icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="20" height="20">
+                  <path
+                    d="M4 10.5l4 4 8-9"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <div class="cui-alert__body">
+                <div class="cui-alert__text">
+                  <p><span class="cui-visually-hidden">Erfolg: </span>Ihr Termin wurde bestätigt.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Forms -->
+      <section class="cui-section" aria-labelledby="forms-title">
+        <div class="cui-container">
+          <h2 id="forms-title">Formulare</h2>
+          <form class="cui-grid cui-grid--2" action="#" method="get">
+            <div class="cui-field">
+              <label class="cui-field__label" for="demo-name">
+                Name <span class="cui-field__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="cui-field__control"
+                id="demo-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+                aria-required="true"
+                aria-describedby="demo-name-hint"
+              />
+              <p class="cui-field__hint" id="demo-name-hint">Bitte exakt wie im Ausweis angeben.</p>
+            </div>
+
+            <div class="cui-field">
+              <label class="cui-field__label" for="demo-email">E-Mail-Adresse</label>
+              <input
+                class="cui-field__control cui-field__control--error"
+                id="demo-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                aria-invalid="true"
+                aria-describedby="demo-email-error"
+                aria-errormessage="demo-email-error"
+              />
+              <p class="cui-field__error" id="demo-email-error">Bitte geben Sie eine gültige E-Mail-Adresse ein.</p>
+            </div>
+
+            <div class="cui-field">
+              <label class="cui-field__label" for="demo-topic">Anliegen</label>
+              <div class="cui-select">
+                <select class="cui-select__control" id="demo-topic" name="topic">
+                  <option value="">Bitte wählen</option>
+                  <option value="pass">Passangelegenheiten</option>
+                  <option value="melde">Meldeangelegenheiten</option>
+                  <option value="bau">Bauantrag</option>
+                </select>
+                <span class="cui-select__chevron" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="cui-field">
+              <div class="cui-floating">
+                <input
+                  class="cui-floating__control"
+                  id="demo-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder=" "
+                />
+                <label class="cui-floating__label" for="demo-phone">Telefonnummer (optional)</label>
+              </div>
+            </div>
+
+            <fieldset class="cui-radio-group" aria-describedby="demo-contact-hint">
+              <legend class="cui-field__label">Bevorzugter Kontaktweg</legend>
+              <div class="cui-radio-group__options">
+                <label class="cui-radio">
+                  <input class="cui-radio__input" type="radio" name="contact" value="email" checked />
+                  <span class="cui-radio__dot" aria-hidden="true"></span>
+                  <span class="cui-radio__label">E-Mail</span>
+                </label>
+                <label class="cui-radio">
+                  <input class="cui-radio__input" type="radio" name="contact" value="phone" />
+                  <span class="cui-radio__dot" aria-hidden="true"></span>
+                  <span class="cui-radio__label">Telefon</span>
+                </label>
+                <label class="cui-radio">
+                  <input class="cui-radio__input" type="radio" name="contact" value="post" />
+                  <span class="cui-radio__dot" aria-hidden="true"></span>
+                  <span class="cui-radio__label">Post</span>
+                </label>
+              </div>
+              <p class="cui-field__hint" id="demo-contact-hint">Wir melden uns innerhalb von zwei Werktagen.</p>
+            </fieldset>
+
+            <div class="cui-choice-field">
+              <label class="cui-check">
+                <input class="cui-check__input" type="checkbox" name="privacy" required />
+                <span class="cui-check__box" aria-hidden="true">
+                  <svg class="cui-check__icon" viewBox="0 0 16 16" width="11" height="11">
+                    <path
+                      d="M2 8l4 4 8-8"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span class="cui-check__label">Ich habe die Datenschutzhinweise gelesen.</span>
+              </label>
+            </div>
+
+            <div class="cui-choice-field">
+              <label class="cui-switch">
+                <input class="cui-switch__input" type="checkbox" role="switch" name="newsletter" checked />
+                <span class="cui-switch__track" aria-hidden="true"><span class="cui-switch__thumb"></span></span>
+                <span class="cui-switch__label">Newsletter abonnieren</span>
+              </label>
+            </div>
+
+            <div class="cui-cluster" style="grid-column: 1 / -1">
+              <button class="cui-btn cui-btn--primary cui-btn--md" type="submit">Antrag senden</button>
+              <button class="cui-btn cui-btn--ghost cui-btn--md" type="reset">Zurücksetzen</button>
+              <span class="cui-status-dot">
+                <span class="cui-status-dot__dot cui-status-dot__dot--online" aria-hidden="true"></span>
+                <span class="cui-status-dot__label">Online-Dienst verfügbar</span>
+              </span>
+            </div>
+          </form>
+
+          <form class="cui-search-field" role="search" aria-label="Seitensuche" style="max-width: 520px; margin-top: var(--cui-space-6)">
+            <label class="cui-visually-hidden" for="demo-search">Suchbegriff</label>
+            <svg class="cui-search-field__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <path d="M13.2 13.2L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <input class="cui-search-field__input" id="demo-search" type="search" name="q" placeholder="Suchen …" />
+            <button class="cui-search-field__submit" type="submit" aria-label="Suche starten">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <path
+                  d="M4 10h12m0 0l-5-5m5 5l-5 5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Cards -->
+      <section class="cui-section cui-section--subtle" aria-labelledby="cards-title">
+        <div class="cui-container">
+          <h2 id="cards-title">Karten</h2>
+          <div class="cui-grid cui-grid--3">
+            <a class="cui-card cui-card--grid cui-card--default" href="#main">
+              <div class="cui-card__media cui-card__media--cover">
+                <svg viewBox="0 0 320 200" role="img" aria-label="Abstrakte Illustration einer Stadtkarte" width="320" height="200">
+                  <rect width="320" height="200" fill="#e6f4f5" />
+                  <path d="M0 130h320M90 0v200M220 0v200M0 60h320" stroke="#02767f" stroke-width="2" opacity="0.35" />
+                  <circle cx="90" cy="60" r="10" fill="#ffed3e" stroke="#001d35" stroke-width="2" />
+                </svg>
+              </div>
+              <div class="cui-card__body">
+                <span class="cui-eyebrow">Service</span>
+                <h3 class="cui-card__title">Wohnsitz anmelden</h3>
+                <div class="cui-card__content">
+                  <p>In wenigen Schritten online erledigen und den Termin direkt buchen.</p>
+                </div>
+                <span class="cui-card__action">
+                  Mehr erfahren <span class="cui-card__action-icon" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+
+            <div class="cui-card cui-card--grid cui-card--outlined">
+              <div class="cui-card__body">
+                <span class="cui-card__number">01</span>
+                <h3 class="cui-card__title">Unterlagen vorbereiten</h3>
+                <div class="cui-card__content">
+                  <p>Ausweisdokument, Meldebescheinigung und gegebenenfalls eine Vollmacht.</p>
+                </div>
+                <div class="cui-card__footer">
+                  <span class="cui-badge cui-badge--info">3 Dokumente</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cui-card cui-card--grid cui-card--default cui-card--accent-top">
+              <div class="cui-card__body">
+                <h3 class="cui-card__title">Persönlicher Termin</h3>
+                <div class="cui-card__content">
+                  <p>Dienstags und donnerstags mit verlängerten Öffnungszeiten.</p>
+                </div>
+                <span class="cui-card__action">
+                  Termin buchen <span class="cui-card__action-icon" aria-hidden="true">→</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top: var(--cui-space-8)">Ansprechperson</h3>
+          <div class="cui-grid cui-grid--2">
+            <div class="cui-card cui-card--person cui-card--outlined">
+              <span class="cui-avatar cui-avatar--lg cui-avatar--circle">
+                <span class="cui-avatar__initials" aria-hidden="true">FL</span>
+                <span class="cui-visually-hidden">Felix L</span>
+              </span>
+              <div class="cui-card__body">
+                <span class="cui-card__name">Felix L</span>
+                <p class="cui-card__subtitle">Referat Digitale Verwaltung</p>
+                <dl class="cui-card__contact">
+                  <dt>E-Mail</dt>
+                  <dd><a href="mailto:fjl@posteo.de">fjl@posteo.de</a></dd>
+                  <dt>Telefon</dt>
+                  <dd><a href="tel:+4930123456">030 123 456</a></dd>
+                </dl>
+              </div>
+            </div>
+
+            <div class="cui-card cui-card--person cui-card--default">
+              <span class="cui-avatar cui-avatar--lg cui-avatar--circle">
+                <span class="cui-avatar__initials" aria-hidden="true">MS</span>
+                <span class="cui-visually-hidden">Mara Schmidt</span>
+              </span>
+              <div class="cui-card__body">
+                <span class="cui-card__name">Mara Schmidt</span>
+                <p class="cui-card__subtitle">Bürgerbüro Mitte</p>
+                <ul class="cui-card__meta">
+                  <li class="cui-card__meta-item">Mo–Fr 8–18 Uhr</li>
+                  <li class="cui-card__meta-item">Raum 214</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table -->
+      <section class="cui-section" aria-labelledby="table-title">
+        <div class="cui-container">
+          <h2 id="table-title">Tabelle</h2>
+          <div class="cui-table-wrap">
+            <table class="cui-table cui-table--sticky">
+              <caption class="cui-table__caption">Sprechzeiten des Bürgeramts</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tag</th>
+                  <th scope="col">Zeit</th>
+                  <th scope="col" class="cui-table__num">Wartende</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Montag</th>
+                  <td>8:00–16:00</td>
+                  <td class="cui-table__num">12</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dienstag</th>
+                  <td>8:00–18:00</td>
+                  <td class="cui-table__num">7</td>
+                </tr>
+                <tr>
+                  <th scope="row">Mittwoch</th>
+                  <td>8:00–16:00</td>
+                  <td class="cui-table__num">19</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accordion & tabs -->
+      <section class="cui-section cui-section--subtle" aria-labelledby="disclosure-title">
+        <div class="cui-container">
+          <h2 id="disclosure-title">Akkordeon und Tabs</h2>
+
+          <div class="cui-accordion" data-cui-accordion>
+            <div class="cui-accordion-item">
+              <h3 class="cui-accordion-item__heading">
+                <button
+                  class="cui-accordion-item__trigger"
+                  id="acc-trigger-1"
+                  type="button"
+                  aria-expanded="true"
+                  aria-controls="acc-panel-1"
+                  data-cui-accordion-trigger
+                >
+                  Welche Unterlagen brauche ich?
+                  <span class="cui-accordion-item__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="cui-accordion-item__panel cui-accordion-item__panel--open"
+                id="acc-panel-1"
+                role="region"
+                aria-labelledby="acc-trigger-1"
+                data-cui-accordion-panel
+              >
+                <div class="cui-accordion-item__panel-inner">
+                  <p>Personalausweis oder Reisepass, Meldebescheinigung und bei Bedarf eine Vollmacht.</p>
+                </div>
+              </div>
+            </div>
+            <div class="cui-accordion-item">
+              <h3 class="cui-accordion-item__heading">
+                <button
+                  class="cui-accordion-item__trigger"
+                  id="acc-trigger-2"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="acc-panel-2"
+                  data-cui-accordion-trigger
+                >
+                  Wie lange dauert die Bearbeitung?
+                  <span class="cui-accordion-item__icon" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="cui-accordion-item__panel"
+                id="acc-panel-2"
+                role="region"
+                aria-labelledby="acc-trigger-2"
+                data-cui-accordion-panel
+                aria-hidden="true"
+                inert
+              >
+                <div class="cui-accordion-item__panel-inner">
+                  <p>In der Regel fünf Werktage. Sie erhalten eine Nachricht, sobald der Bescheid vorliegt.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cui-tabs" data-cui-tabs style="margin-top: var(--cui-space-8)">
+            <div class="cui-tabs__list" role="tablist" aria-label="Leistungen">
+              <button
+                class="cui-tabs__tab"
+                id="demo-tab-1"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="demo-panel-1"
+                tabindex="0"
+              >
+                Antrag
+              </button>
+              <button
+                class="cui-tabs__tab"
+                id="demo-tab-2"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="demo-panel-2"
+                tabindex="-1"
+              >
+                Nachweise
+              </button>
+              <button
+                class="cui-tabs__tab"
+                id="demo-tab-3"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="demo-panel-3"
+                tabindex="-1"
+              >
+                Gebühren
+              </button>
+            </div>
+            <div class="cui-tabs__panel" id="demo-panel-1" role="tabpanel" aria-labelledby="demo-tab-1" tabindex="0">
+              <p>Der Antrag kann online ausgefüllt und anschließend digital eingereicht werden.</p>
+            </div>
+            <div
+              class="cui-tabs__panel"
+              id="demo-panel-2"
+              role="tabpanel"
+              aria-labelledby="demo-tab-2"
+              tabindex="0"
+              hidden
+            >
+              <p>Laden Sie Nachweise als PDF oder JPEG hoch; die Dateigröße ist auf 10 MB begrenzt.</p>
+            </div>
+            <div
+              class="cui-tabs__panel"
+              id="demo-panel-3"
+              role="tabpanel"
+              aria-labelledby="demo-tab-3"
+              tabindex="0"
+              hidden
+            >
+              <p>Die Gebühr beträgt 15 Euro und kann bar oder per Karte entrichtet werden.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Overlays -->
+      <section class="cui-section" aria-labelledby="overlays-title">
+        <div class="cui-container">
+          <h2 id="overlays-title">Menü, Tooltip und Dialog</h2>
+          <div class="cui-cluster">
+            <div class="cui-dropdown" data-cui-dropdown>
+              <button
+                class="cui-dropdown__trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="demo-menu"
+                data-cui-dropdown-trigger
+              >
+                Aktionen
+                <svg class="cui-dropdown__chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                  <path
+                    d="M2 4l4 4 4-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <div class="cui-dropdown__menu cui-dropdown__menu--start" id="demo-menu" hidden>
+                <a href="#main">Übersicht</a>
+                <a href="#main" aria-current="page">Anträge</a>
+                <a href="#main">Dokumente</a>
+                <button type="button">Abmelden</button>
+              </div>
+            </div>
+
+            <span class="cui-tooltip-wrap" data-cui-tooltip>
+              <button
+                class="cui-btn cui-btn--ghost cui-btn--sm"
+                type="button"
+                aria-describedby="demo-tooltip"
+              >
+                Was bedeutet das?
+              </button>
+              <span class="cui-tooltip cui-tooltip--top" id="demo-tooltip" role="tooltip">
+                Tooltips erklären kurz ein Symbol oder eine Abkürzung.
+              </span>
+            </span>
+
+            <button class="cui-btn cui-btn--primary cui-btn--md" type="button" data-cui-modal-open="demo-modal">
+              Dialog öffnen
+            </button>
+          </div>
+
+          <dialog class="cui-modal cui-modal--md" id="demo-modal" aria-labelledby="demo-modal-title">
+            <div class="cui-modal__header">
+              <h2 class="cui-modal__title" id="demo-modal-title">Termin bestätigen</h2>
+              <button class="cui-close" type="button" data-cui-modal-close aria-label="Dialog schließen">
+                <span aria-hidden="true" style="font-size: 1.8rem; line-height: 1">×</span>
+              </button>
+            </div>
+            <div class="cui-modal__body">
+              <p>
+                Möchten Sie den Termin am Dienstag, 16. Dezember, um 10:30 Uhr verbindlich buchen? Sie können den
+                Termin bis 24 Stunden vorher kostenfrei absagen.
+              </p>
+            </div>
+            <div class="cui-modal__footer">
+              <button class="cui-btn cui-btn--ghost cui-btn--md" type="button" data-cui-modal-close>Abbrechen</button>
+              <button class="cui-btn cui-btn--primary cui-btn--md" type="button" data-cui-modal-close>Bestätigen</button>
+            </div>
+          </dialog>
+        </div>
+      </section>
+
+      <!-- Content pieces -->
+      <section class="cui-section cui-section--subtle" aria-labelledby="content-title">
+        <div class="cui-container">
+          <h2 id="content-title">Weitere Bausteine</h2>
+
+          <div class="cui-grid cui-grid--2">
+            <figure class="cui-quote cui-quote--card cui-quote--md">
+              <blockquote class="cui-quote__text">
+                <p>„Gute Verwaltung erklärt den Weg, nicht nur das Ziel.“</p>
+              </blockquote>
+              <figcaption class="cui-quote__author">
+                <span>
+                  <strong>Leitlinie Digitale Verwaltung</strong>
+                  <span class="cui-quote__role">Stand 2026</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <div>
+              <dl class="cui-description-list cui-description-list--inline">
+                <div class="cui-description-list__row">
+                  <dt class="cui-description-list__term">Telefon</dt>
+                  <dd class="cui-description-list__value"><a href="tel:+4930123456">030 123 456</a></dd>
+                </div>
+                <div class="cui-description-list__row">
+                  <dt class="cui-description-list__term">E-Mail</dt>
+                  <dd class="cui-description-list__value"><a href="mailto:fjl@posteo.de">fjl@posteo.de</a></dd>
+                </div>
+                <div class="cui-description-list__row">
+                  <dt class="cui-description-list__term">Gebühr</dt>
+                  <dd class="cui-description-list__value cui-description-list__value--emphasis">15,00 €</dd>
+                </div>
+                <div class="cui-description-list__row">
+                  <dt class="cui-description-list__term">Bearbeitung</dt>
+                  <dd class="cui-description-list__value">5 Werktage</dd>
+                </div>
+              </dl>
+
+              <div class="cui-stack" style="margin-top: var(--cui-space-6)">
+                <div class="cui-progress-wrap">
+                  <div class="cui-progress-meta">
+                    <span>Antrag ausgefüllt</span>
+                    <span>40 %</span>
+                  </div>
+                  <div
+                    class="cui-progress"
+                    role="progressbar"
+                    aria-valuenow="40"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-label="Antrag ausgefüllt"
+                  >
+                    <div class="cui-progress__bar cui-progress__bar--primary" style="width: 40%"></div>
+                  </div>
+                </div>
+
+                <span class="cui-spinner cui-spinner--md" role="status">
+                  <span class="cui-visually-hidden">Wird geladen …</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cui-grid cui-grid--3" style="margin-top: var(--cui-space-8)">
+            <div class="cui-stat-card">
+              <div class="cui-stat-card__top">
+                <p class="cui-stat-card__label">Offene Anträge</p>
+              </div>
+              <p class="cui-stat-card__value">128</p>
+              <p class="cui-stat-card__trend cui-stat-card__trend--good">
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                  <path d="M2 9l4-5 3 3 3-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span><span class="cui-visually-hidden">Steigend um </span>12 %</span>
+              </p>
+            </div>
+
+            <div class="cui-stat-card">
+              <div class="cui-stat-card__top">
+                <p class="cui-stat-card__label">Bearbeitungszeit</p>
+              </div>
+              <p class="cui-stat-card__value">3,4 Tage</p>
+              <p class="cui-stat-card__trend cui-stat-card__trend--good">
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                  <path d="M2 3l4 5 3-3 3 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span><span class="cui-visually-hidden">Sinkend um </span>0,8 Tage</span>
+              </p>
+            </div>
+
+            <div class="cui-stat-card cui-stat-card--highlight">
+              <p class="cui-stat-card__label">Zufriedenheit</p>
+              <p class="cui-stat-card__value">94 %</p>
+              <p class="cui-stat-card__trend cui-stat-card__trend--flat">
+                <span>unverändert</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="cui-grid cui-grid--2" style="margin-top: var(--cui-space-8)">
+            <div>
+              <h3>Verlauf</h3>
+              <ol class="cui-timeline">
+                <li class="cui-timeline__item">
+                  <span class="cui-timeline__marker" aria-hidden="true"></span>
+                  <div class="cui-timeline__body">
+                    <span class="cui-timeline__date">3. Dezember 2026</span>
+                    <h4 class="cui-timeline__title">Antrag eingegangen</h4>
+                    <p class="cui-timeline__text">Die Unterlagen sind vollständig und werden geprüft.</p>
+                  </div>
+                </li>
+                <li class="cui-timeline__item">
+                  <span class="cui-timeline__marker" aria-hidden="true"></span>
+                  <div class="cui-timeline__body">
+                    <span class="cui-timeline__date">5. Dezember 2026</span>
+                    <h4 class="cui-timeline__title">Rückfrage beantwortet</h4>
+                    <p class="cui-timeline__text">Die fehlende Bescheinigung wurde nachgereicht.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div>
+              <h3>Verwandte Seiten</h3>
+              <ul class="cui-list-group">
+                <li>
+                  <a class="cui-list-group__item" href="#main">
+                    <span>
+                      <strong>Häufige Fragen</strong>
+                      <span class="cui-list-group__desc">Antworten zu Anträgen und Terminen</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a class="cui-list-group__item" href="#main">
+                    <span><strong>Kontakt</strong></span>
+                    <span class="cui-list-group__badge cui-badge cui-badge--neutral">3</span>
+                  </a>
+                </li>
+                <li>
+                  <span class="cui-list-group__item cui-list-group__item--disabled" aria-disabled="true">
+                    <span><strong>Formulare (in Arbeit)</strong></span>
+                  </span>
+                </li>
+              </ul>
+
+              <nav class="cui-breadcrumb" aria-label="Brotkrumen" style="margin-top: var(--cui-space-6)">
+                <ol>
+                  <li><a href="#main">Startseite</a><span class="cui-breadcrumb__sep" aria-hidden="true">/</span></li>
+                  <li><a href="#main">Service</a><span class="cui-breadcrumb__sep" aria-hidden="true">/</span></li>
+                  <li><span aria-current="page">Wohnsitz anmelden</span></li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+
+          <div class="cui-empty-state cui-empty-state--panel" style="margin-top: var(--cui-space-8)">
+            <div class="cui-empty-state__inner">
+              <span class="cui-empty-state__icon">
+                <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="7" y="16" width="34" height="24" rx="2" />
+                  <path d="M7 24h10l3 5h8l3-5h10" />
+                  <path d="M14 16l3-8h14l3 8" />
+                </svg>
+              </span>
+              <h3 class="cui-empty-state__title">Keine Termine gefunden</h3>
+              <p class="cui-empty-state__text">Für den gewählten Zeitraum sind keine Termine frei. Bitte wählen Sie einen anderen Tag.</p>
+              <div class="cui-empty-state__actions">
+                <button class="cui-btn cui-btn--outline cui-btn--sm" type="button">Filter zurücksetzen</button>
+              </div>
+            </div>
+          </div>
+
+          <nav class="cui-pagination" aria-label="Seiten" style="margin-top: var(--cui-space-8)">
+            <a class="cui-pagination__nav" href="?page=1" aria-label="Vorherige Seite" aria-disabled="true" tabindex="-1">‹</a>
+            <ul>
+              <li><a class="cui-pagination__item" href="?page=1" aria-current="page" aria-label="Seite 1">1</a></li>
+              <li><a class="cui-pagination__item" href="?page=2" aria-label="Seite 2">2</a></li>
+              <li><span class="cui-pagination__ellipsis" aria-hidden="true">…</span></li>
+              <li><a class="cui-pagination__item" href="?page=8" aria-label="Seite 8">8</a></li>
+            </ul>
+            <a class="cui-pagination__nav" href="?page=2" aria-label="Nächste Seite">›</a>
+          </nav>
+
+          <div class="cui-cluster" style="margin-top: var(--cui-space-6)" aria-hidden="true">
+            <span class="cui-placeholder cui-placeholder--md" style="width: 120px"></span>
+            <span class="cui-placeholder cui-placeholder--pill" style="width: 64px; height: 2.4rem"></span>
+            <span class="cui-placeholder cui-placeholder--lg" style="width: 200px; height: 6rem"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cui-section cui-section--dark">
+      <div class="cui-container">
+        <p style="margin: 0">
+          Civic UI Components · MIT-Lizenz · Keine externen Requests, keine Cookies, keine Tracker.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

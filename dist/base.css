@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Base layer: reset, typography, focus, shared field scaffolding.
+   Load after tokens.css.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px, so the scale reads in px-like units */
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--cui-space-4);
+}
+
+body {
+  margin: 0;
+  font-family: var(--cui-font-sans);
+  font-size: var(--cui-fz-base);
+  line-height: var(--cui-lh-base);
+  color: var(--cui-text);
+  background: var(--cui-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--cui-font-mono);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 var(--cui-space-4);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cui-heading);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--cui-font-heading);
+  font-weight: var(--cui-heading-weight);
+  line-height: var(--cui-heading-line-height);
+  letter-spacing: var(--cui-heading-letter-spacing);
+}
+
+@media (max-width: 600px) {
+  :lang(de) h1,
+  :lang(de) h2 {
+    hyphens: auto;
+  }
+}
+
+h1 {
+  font-size: var(--cui-fz-h1);
+}
+h2 {
+  font-size: var(--cui-fz-h2);
+}
+h3 {
+  font-size: var(--cui-fz-h3);
+}
+h4 {
+  font-size: var(--cui-fz-h4);
+}
+
+p {
+  margin: 0 0 var(--cui-space-4);
+}
+
+a {
+  color: var(--cui-link);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color var(--cui-duration-slow) var(--cui-ease);
+}
+
+a:hover {
+  color: var(--cui-link-hover);
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  padding-left: 1.8rem;
+}
+
+/* Visible focus ring everywhere (WCAG 2.4.7 / 2.4.11). No border-radius:
+   the outline follows the element's own corners. */
+:focus-visible {
+  outline: 2px solid var(--cui-focus-ring);
+  outline-offset: 2px;
+}
+
+.cui-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cui-skip-link {
+  position: absolute;
+  left: var(--cui-space-3);
+  top: -100px;
+  z-index: var(--cui-z-toast);
+  background: var(--cui-accent);
+  color: var(--cui-accent-contrast);
+  padding: var(--cui-space-2) var(--cui-space-4);
+  border-radius: var(--cui-radius-md);
+  font-weight: 700;
+  transition: top var(--cui-duration) var(--cui-ease);
+}
+
+.cui-skip-link:focus {
+  top: var(--cui-space-3);
+}
+
+/* Shared label / hint / error scaffolding. Every field pattern uses it, so
+   the relationship between label, description and control stays identical. */
+.cui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.cui-field__label {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.cui-field__required {
+  color: var(--cui-text-danger);
+}
+.cui-field__hint {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--cui-text-muted);
+}
+.cui-field__error {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--cui-text-danger);
+  font-weight: 600;
+}
+
+/* Checkbox / Radio / Switch: control plus its hint/error line. */
+.cui-choice-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.cui-choice-field__message {
+  padding-inline-start: 3rem;
+}
+
+/* Reduced motion: everything finishes at once. 0.01ms instead of none so
+   transitionend/animationend still fire. Spinners slow down instead: their
+   motion is the message. */
+@media (prefers-reduced-motion: reduce) {
+  :not(.cui-spinner):not([data-cui-motion='essential']),
+  :not(.cui-spinner):not([data-cui-motion='essential'])::before,
+  :not(.cui-spinner):not([data-cui-motion='essential'])::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,93 @@
+/* Tooltip. The hint stays in the DOM (opacity, not display) so
+   aria-describedby keeps working; it appears on hover and keyboard focus.
+   Escape hides it via data-cui-tooltip-dismissed (wired by the included JS).
+   <span class="cui-tooltip-wrap" data-cui-tooltip>
+     <button aria-describedby="tip-1">…</button>
+     <span class="cui-tooltip cui-tooltip--top" id="tip-1" role="tooltip">…</span>
+   </span> */
+
+.cui-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.cui-tooltip {
+  position: absolute;
+  z-index: var(--cui-z-tooltip);
+  padding: 0.6rem 1rem;
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: var(--cui-radius-sm);
+  white-space: normal;
+  width: max-content;
+  max-width: min(28rem, calc(100vw - 2rem));
+  overflow-wrap: break-word;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--cui-duration-fast) var(--cui-ease);
+}
+
+/* Keep the hint open while the pointer travels from trigger to tooltip. */
+.cui-tooltip::before {
+  content: '';
+  position: absolute;
+}
+
+.cui-tooltip-wrap:hover .cui-tooltip,
+.cui-tooltip-wrap:focus-within .cui-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Escape hides a visible hint without moving focus (WCAG 1.4.13). */
+.cui-tooltip-wrap[data-cui-tooltip-dismissed] .cui-tooltip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cui-tooltip--top {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.cui-tooltip--top::before {
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+.cui-tooltip--bottom {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.cui-tooltip--bottom::before {
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+.cui-tooltip--left {
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.cui-tooltip--left::before {
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+}
+.cui-tooltip--right {
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.cui-tooltip--right::before {
+  right: 100%;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+}

@@ -1,0 +1,92 @@
+/* Description list: real <dl> term/value pairs.
+   <dl class="cui-description-list cui-description-list--inline">
+     <div class="cui-description-list__row">
+       <dt class="cui-description-list__term">IBAN</dt>
+       <dd class="cui-description-list__value">…</dd>
+     </div>
+   </dl> */
+
+.cui-description-list {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.cui-description-list--sm {
+  font-size: 1.4rem;
+}
+.cui-description-list--lg {
+  font-size: 1.8rem;
+}
+.cui-description-list__term {
+  font-weight: 700;
+  color: var(--cui-text-muted);
+}
+.cui-description-list__value {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+  margin: 0;
+  color: var(--cui-text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cui-description-list__value--emphasis {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: var(--cui-heading);
+}
+.cui-description-list__link {
+  color: var(--cui-link);
+}
+.cui-description-list__link:hover {
+  color: var(--cui-link-hover);
+}
+
+/* inline: one grid for all rows, so every value starts on the same line */
+.cui-description-list--inline {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--cui-space-5);
+  row-gap: var(--cui-space-2);
+}
+.cui-description-list--inline .cui-description-list__row {
+  display: contents;
+}
+@media (max-width: 479px) {
+  .cui-description-list--inline {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  .cui-description-list--inline .cui-description-list__value {
+    margin-bottom: var(--cui-space-3);
+  }
+}
+
+/* stacked: small uppercase term above the value */
+.cui-description-list--stacked .cui-description-list__row + .cui-description-list__row {
+  margin-top: var(--cui-space-4);
+}
+.cui-description-list--stacked .cui-description-list__term {
+  margin-bottom: var(--cui-space-1);
+  font-size: 0.75em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cui-description-list__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border: 1px solid var(--cui-border);
+  border-radius: var(--cui-radius-md);
+  background: transparent;
+  color: var(--cui-text-muted);
+  cursor: pointer;
+}
+.cui-description-list__copy:hover {
+  color: var(--cui-text);
+  border-color: var(--cui-border-strong);
+}

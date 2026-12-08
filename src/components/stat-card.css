@@ -1,0 +1,91 @@
+/* Stat card: one key figure, an optional trend delta and progress.
+   .cui-stat-card--dashboard (KPI tile) / --highlight (figure in a page). */
+
+.cui-stat-card {
+  background: var(--cui-surface);
+  border: 1px solid var(--cui-border);
+  border-radius: var(--cui-radius-lg);
+  padding: var(--cui-space-5);
+}
+
+.cui-stat-card--highlight {
+  padding: var(--cui-space-6);
+  border-top: 4px solid var(--cui-stat-card-accent, var(--cui-accent));
+  box-shadow: var(--cui-shadow-sm);
+}
+.cui-stat-card--highlight .cui-stat-card__label {
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cui-stat-card--highlight .cui-stat-card__value {
+  font-family: var(--cui-font-heading);
+  font-size: clamp(3.6rem, 2vw + 2.8rem, 4.8rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.cui-stat-card__progress {
+  margin-top: var(--cui-space-4);
+}
+.cui-stat-card__action {
+  margin-top: var(--cui-space-4);
+}
+.cui-stat-card--highlight .cui-stat-card__action {
+  width: 100%;
+}
+
+.cui-stat-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cui-space-3);
+}
+
+.cui-stat-card__label {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--cui-text-muted);
+}
+
+.cui-stat-card__icon {
+  display: inline-flex;
+  color: var(--cui-text-secondary);
+  flex-shrink: 0;
+}
+.cui-stat-card__icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.cui-stat-card__value {
+  margin: var(--cui-space-2) 0 0;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--cui-heading);
+  line-height: 1.1;
+}
+
+.cui-stat-card__trend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: var(--cui-space-3) 0 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.cui-stat-card__trend--good {
+  color: var(--cui-text-success);
+}
+.cui-stat-card__trend--bad {
+  color: var(--cui-text-danger);
+}
+.cui-stat-card__trend--flat {
+  color: var(--cui-text-muted);
+}
+
+.cui-stat-card__trend-label {
+  font-weight: 400;
+  color: var(--cui-text-muted);
+}

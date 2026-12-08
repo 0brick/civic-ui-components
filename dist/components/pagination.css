@@ -1,0 +1,73 @@
+/* Pagination: <nav class="cui-pagination" aria-label="Pagination">.
+   Prefer real links (<a href="?page=2">) so pages work without JavaScript;
+   use <button> only for client-side filtering. Mark the current page with
+   aria-current="page". */
+
+.cui-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+}
+
+.cui-pagination__nav {
+  flex-shrink: 0;
+}
+
+.cui-pagination ul {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  /* Room for the focus outline; negative margin keeps the row in place. */
+  padding: 0.4rem;
+  margin: -0.4rem 0;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.cui-pagination__item,
+.cui-pagination__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.4rem;
+  height: 3.4rem;
+  padding: 0 0.6rem;
+  border: 1.5px solid var(--cui-border);
+  border-radius: var(--cui-radius-md);
+  background: var(--cui-surface);
+  font-weight: 600;
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: var(--cui-text);
+  cursor: pointer;
+  transition:
+    border-color var(--cui-duration-fast) var(--cui-ease),
+    background-color var(--cui-duration-fast) var(--cui-ease),
+    color var(--cui-duration-fast) var(--cui-ease);
+}
+
+.cui-pagination__item:hover,
+.cui-pagination__nav:hover:not(:disabled) {
+  border-color: var(--cui-border-strong);
+}
+
+.cui-pagination__item--active,
+.cui-pagination__item[aria-current='page'] {
+  background: var(--cui-primary);
+  border-color: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+}
+
+.cui-pagination__nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cui-pagination__ellipsis {
+  display: inline-flex;
+  min-width: 3.4rem;
+  justify-content: center;
+  color: var(--cui-text-muted);
+}

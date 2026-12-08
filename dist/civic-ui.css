@@ -1,0 +1,3501 @@
+/*! Civic UI Components v1.0.0
+ * Framework-agnostic, accessible components for public-sector sites.
+ * MIT License. https://github.com/0brick/civic-ui-components
+ */
+
+/* ---- tokens.css ---- */
+/* ==========================================================================
+   Civic UI — design tokens
+   Every color, radius, space and font is a custom property. Override a subset
+   on :root (or on a subtree) to reskin the whole kit without editing a rule.
+   ========================================================================== */
+
+:root {
+  /* Brand colors */
+  --cui-color-navy: #001d35;
+  --cui-color-navy-700: #102d49;
+  --cui-color-teal: #02767f;
+  --cui-color-purple: #3b2781;
+  --cui-color-violet: #6e57ce;
+  --cui-color-sky: #80cdeb;
+  --cui-color-yellow: #ffed3e;
+  --cui-color-yellow-ring: #fae83d;
+
+  --cui-color-white: #ffffff;
+  --cui-color-grey-50: #f6f6f8;
+  --cui-color-grey-100: #eeeeee;
+  --cui-color-grey-300: #cccccc;
+  --cui-color-grey-500: #7f7f7f;
+  --cui-color-grey-700: #4b5259;
+
+  --cui-color-success: #0e7a3f;
+  --cui-color-warning: #a15c00;
+  --cui-color-danger: #b3261e;
+  --cui-color-info: var(--cui-color-teal);
+
+  /* Soft status surfaces */
+  --cui-success-bg: #e7f5ec;
+  --cui-success-text: #0e4326;
+  --cui-warning-bg: #fdf1dc;
+  --cui-warning-text: #5c3600;
+  --cui-danger-bg: #fbe9e8;
+  --cui-danger-text: #6b1512;
+  --cui-info-bg: #e6f4f5;
+  --cui-info-text: #023a3f;
+
+  /* Ink-tinted lines: borders read as part of the same warm system */
+  --cui-color-line: rgba(0, 29, 53, 0.14);
+  --cui-color-line-strong: rgba(0, 29, 53, 0.26);
+  /* Control outlines need 3:1 against the page (WCAG 1.4.11) */
+  --cui-border-control: #758592;
+
+  /* Semantic aliases: what components consume */
+  --cui-text: var(--cui-color-navy);
+  --cui-text-muted: #4c5c6c;
+  --cui-text-on-dark: var(--cui-color-white);
+  --cui-text-secondary: var(--cui-color-teal);
+  --cui-text-danger: var(--cui-color-danger);
+  --cui-text-success: var(--cui-color-success);
+  --cui-text-warning: var(--cui-color-warning);
+  --cui-heading: var(--cui-color-navy);
+  --cui-bg: var(--cui-color-white);
+  --cui-bg-subtle: var(--cui-color-grey-50);
+  --cui-bg-muted: var(--cui-color-grey-100);
+  --cui-border: var(--cui-color-line);
+  --cui-border-strong: var(--cui-color-navy);
+
+  /* Surfaces, split by elevation so a dark mode can tell them apart */
+  --cui-surface: var(--cui-color-white);
+  --cui-surface-raised: var(--cui-color-white);
+  --cui-surface-glass: rgba(255, 255, 255, 0.94);
+  --cui-on-surface: var(--cui-text);
+
+  --cui-primary: var(--cui-color-navy);
+  --cui-primary-contrast: var(--cui-color-white);
+  --cui-primary-hover: var(--cui-color-navy-700);
+  --cui-accent: var(--cui-color-yellow);
+  --cui-accent-contrast: var(--cui-color-navy);
+  --cui-accent-on-primary: var(--cui-color-yellow);
+  --cui-accent-hover: #f5df1f;
+  --cui-link: var(--cui-color-teal);
+  --cui-link-hover: var(--cui-color-purple);
+  --cui-focus-ring: var(--cui-color-teal);
+
+  /* Typography. IBM Plex is the intended face, but no webfont files are
+     bundled. Use `civic-ui-components/fonts.css` or self-host the fonts;
+     until then the stack falls back to system faces (see docs/theming.md).
+     The "Variable" entry covers @fontsource-variable/ibm-plex-sans. */
+  --cui-font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --cui-font-serif: 'Source Serif 4', Cambria, Georgia, 'Droid Serif', serif;
+  --cui-font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --cui-font-heading: var(--cui-font-sans);
+  --cui-heading-weight: 700;
+  --cui-heading-letter-spacing: -0.02em;
+  --cui-heading-line-height: 1.15;
+  --cui-heading-display-weight: 700;
+
+  --cui-fz-base: 1.6rem;
+  --cui-lh-base: 1.6;
+  --cui-fz-sm: 1.4rem;
+  --cui-fz-lead: 1.7rem;
+  --cui-fz-h1: clamp(3.4rem, 4.6vw + 1rem, 6rem);
+  --cui-fz-h2: clamp(2.6rem, 2.4vw + 1rem, 3.6rem);
+  --cui-fz-h3: clamp(2.1rem, 1.2vw + 1rem, 2.6rem);
+  --cui-fz-h4: 1.9rem;
+  --cui-lh-display: 1.05;
+
+  /* Spacing */
+  --cui-space-1: 0.4rem;
+  --cui-space-2: 0.8rem;
+  --cui-space-3: 1.2rem;
+  --cui-space-4: 1.6rem;
+  --cui-space-5: 2.4rem;
+  --cui-space-6: 3.2rem;
+  --cui-space-7: 4.8rem;
+  --cui-space-8: 6.4rem;
+  --cui-gutter: calc(2.4 * var(--cui-fz-base));
+  --cui-container-max: 1248px;
+
+  /* Shape and elevation */
+  --cui-radius-sm: 4px;
+  --cui-radius-md: 7px;
+  --cui-radius-lg: 10px;
+  --cui-radius-pill: 999px;
+  --cui-btn-radius: var(--cui-radius-md);
+  --cui-btn-font-weight: 600;
+  --cui-shadow-sm: 0 1px 3px rgba(7, 22, 38, 0.08);
+  --cui-shadow-md: 0 8px 24px rgba(7, 22, 38, 0.1);
+  --cui-shadow-lg: 0 20px 48px rgba(7, 22, 38, 0.14);
+  --cui-shadow-float: 0 12px 28px rgba(7, 22, 38, 0.16);
+  --cui-media-filter: contrast(1.05) brightness(0.96) saturate(1.04);
+
+  /* Motion */
+  --cui-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --cui-duration-fast: 120ms;
+  --cui-duration: 200ms;
+  --cui-duration-slow: 320ms;
+
+  /* Layering (native <dialog> and popovers sit above all of it) */
+  --cui-z-dropdown: 1000;
+  --cui-z-sticky: 1010;
+  --cui-z-offcanvas: 1040;
+  --cui-z-modal: 1050;
+  --cui-z-popover: 1060;
+  --cui-z-tooltip: 1070;
+  --cui-z-toast: 1080;
+}
+
+/* Dark band: for components placed on the navy hero/footer bands.
+   Apply data-cui-theme="dark" or .cui-section--dark. */
+[data-cui-theme='dark'],
+.cui-section--dark {
+  --cui-text: #dbdfe3;
+  --cui-text-muted: #a8b2ba;
+  --cui-text-secondary: #03b3c0;
+  --cui-text-danger: #e9827c;
+  --cui-text-success: #15b55e;
+  --cui-text-warning: #ed8800;
+  --cui-heading: #ffffff;
+  --cui-bg: #001d35;
+  --cui-bg-subtle: #1f384d;
+  --cui-bg-muted: #1a3449;
+  --cui-border: rgba(255, 255, 255, 0.24);
+  --cui-border-strong: #b3bbc2;
+  --cui-border-control: #8c99a4;
+  --cui-surface: #0d283f;
+  --cui-surface-raised: #173147;
+  --cui-surface-glass: rgba(0, 29, 53, 0.9);
+  --cui-on-surface: #dbdfe3;
+  --cui-primary: #dee6ed;
+  --cui-primary-contrast: #001d35;
+  --cui-primary-hover: #ffffff;
+  --cui-link: #80cdeb;
+  --cui-link-hover: #b3e1f3;
+  --cui-focus-ring: #80cdeb;
+}
+
+/* Page-wide dark mode. data-cui-mode="dark" forces it, "auto" follows the
+   operating system, "light" or no attribute keeps the light design. */
+[data-cui-mode='auto'] {
+  color-scheme: light dark;
+}
+
+[data-cui-mode='dark'] {
+  color-scheme: dark;
+  --cui-color-grey-50: #182128;
+  --cui-color-grey-100: #272f36;
+  --cui-color-grey-300: #555b61;
+  --cui-color-grey-500: #929699;
+  --cui-color-grey-700: #ced0d2;
+  --cui-color-line: rgba(255, 255, 255, 0.14);
+  --cui-color-line-strong: rgba(255, 255, 255, 0.28);
+  --cui-success-bg: #0c2121;
+  --cui-success-text: #129f52;
+  --cui-warning-bg: #1e1e1a;
+  --cui-warning-text: #ca7300;
+  --cui-danger-bg: #20171d;
+  --cui-danger-text: #e1544c;
+  --cui-info-bg: #0b2129;
+  --cui-info-text: #0397a2;
+  --cui-text: #e7e8e8;
+  --cui-text-muted: #acafb2;
+  --cui-text-secondary: #03a0ac;
+  --cui-text-danger: #e56962;
+  --cui-text-success: #13a857;
+  --cui-text-warning: #d47900;
+  --cui-heading: #ffffff;
+  --cui-bg: #0c151d;
+  --cui-bg-subtle: #161e26;
+  --cui-bg-muted: #242c34;
+  --cui-border: rgba(255, 255, 255, 0.14);
+  --cui-border-strong: #b6b9bb;
+  --cui-border-control: #797e83;
+  --cui-surface: #182128;
+  --cui-surface-raised: #222a31;
+  --cui-surface-glass: rgba(12, 21, 29, 0.9);
+  --cui-on-surface: #e7e8e8;
+  --cui-primary: #dee6ed;
+  --cui-primary-contrast: #0c151d;
+  --cui-primary-hover: #ffffff;
+  --cui-link: #80cdeb;
+  --cui-link-hover: #b3e1f3;
+  --cui-focus-ring: #80cdeb;
+  --cui-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --cui-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --cui-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.5);
+  --cui-shadow-float: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-cui-mode='auto'] {
+    color-scheme: dark;
+    --cui-color-grey-50: #182128;
+    --cui-color-grey-100: #272f36;
+    --cui-color-grey-300: #555b61;
+    --cui-color-grey-500: #929699;
+    --cui-color-grey-700: #ced0d2;
+    --cui-color-line: rgba(255, 255, 255, 0.14);
+    --cui-color-line-strong: rgba(255, 255, 255, 0.28);
+    --cui-success-bg: #0c2121;
+    --cui-success-text: #129f52;
+    --cui-warning-bg: #1e1e1a;
+    --cui-warning-text: #ca7300;
+    --cui-danger-bg: #20171d;
+    --cui-danger-text: #e1544c;
+    --cui-info-bg: #0b2129;
+    --cui-info-text: #0397a2;
+    --cui-text: #e7e8e8;
+    --cui-text-muted: #acafb2;
+    --cui-text-secondary: #03a0ac;
+    --cui-text-danger: #e56962;
+    --cui-text-success: #13a857;
+    --cui-text-warning: #d47900;
+    --cui-heading: #ffffff;
+    --cui-bg: #0c151d;
+    --cui-bg-subtle: #161e26;
+    --cui-bg-muted: #242c34;
+    --cui-border: rgba(255, 255, 255, 0.14);
+    --cui-border-strong: #b6b9bb;
+    --cui-border-control: #797e83;
+    --cui-surface: #182128;
+    --cui-surface-raised: #222a31;
+    --cui-surface-glass: rgba(12, 21, 29, 0.9);
+    --cui-on-surface: #e7e8e8;
+    --cui-primary: #dee6ed;
+    --cui-primary-contrast: #0c151d;
+    --cui-primary-hover: #ffffff;
+    --cui-link: #80cdeb;
+    --cui-link-hover: #b3e1f3;
+    --cui-focus-ring: #80cdeb;
+    --cui-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --cui-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --cui-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.5);
+    --cui-shadow-float: 0 12px 28px rgba(0, 0, 0, 0.5);
+  }
+}
+
+
+/* ---- base.css ---- */
+/* ==========================================================================
+   Base layer: reset, typography, focus, shared field scaffolding.
+   Load after tokens.css.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px, so the scale reads in px-like units */
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--cui-space-4);
+}
+
+body {
+  margin: 0;
+  font-family: var(--cui-font-sans);
+  font-size: var(--cui-fz-base);
+  line-height: var(--cui-lh-base);
+  color: var(--cui-text);
+  background: var(--cui-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--cui-font-mono);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 var(--cui-space-4);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cui-heading);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--cui-font-heading);
+  font-weight: var(--cui-heading-weight);
+  line-height: var(--cui-heading-line-height);
+  letter-spacing: var(--cui-heading-letter-spacing);
+}
+
+@media (max-width: 600px) {
+  :lang(de) h1,
+  :lang(de) h2 {
+    hyphens: auto;
+  }
+}
+
+h1 {
+  font-size: var(--cui-fz-h1);
+}
+h2 {
+  font-size: var(--cui-fz-h2);
+}
+h3 {
+  font-size: var(--cui-fz-h3);
+}
+h4 {
+  font-size: var(--cui-fz-h4);
+}
+
+p {
+  margin: 0 0 var(--cui-space-4);
+}
+
+a {
+  color: var(--cui-link);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color var(--cui-duration-slow) var(--cui-ease);
+}
+
+a:hover {
+  color: var(--cui-link-hover);
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  padding-left: 1.8rem;
+}
+
+/* Visible focus ring everywhere (WCAG 2.4.7 / 2.4.11). No border-radius:
+   the outline follows the element's own corners. */
+:focus-visible {
+  outline: 2px solid var(--cui-focus-ring);
+  outline-offset: 2px;
+}
+
+.cui-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cui-skip-link {
+  position: absolute;
+  left: var(--cui-space-3);
+  top: -100px;
+  z-index: var(--cui-z-toast);
+  background: var(--cui-accent);
+  color: var(--cui-accent-contrast);
+  padding: var(--cui-space-2) var(--cui-space-4);
+  border-radius: var(--cui-radius-md);
+  font-weight: 700;
+  transition: top var(--cui-duration) var(--cui-ease);
+}
+
+.cui-skip-link:focus {
+  top: var(--cui-space-3);
+}
+
+/* Shared label / hint / error scaffolding. Every field pattern uses it, so
+   the relationship between label, description and control stays identical. */
+.cui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.cui-field__label {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.cui-field__required {
+  color: var(--cui-text-danger);
+}
+.cui-field__hint {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--cui-text-muted);
+}
+.cui-field__error {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--cui-text-danger);
+  font-weight: 600;
+}
+
+/* Checkbox / Radio / Switch: control plus its hint/error line. */
+.cui-choice-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.cui-choice-field__message {
+  padding-inline-start: 3rem;
+}
+
+/* Reduced motion: everything finishes at once. 0.01ms instead of none so
+   transitionend/animationend still fire. Spinners slow down instead: their
+   motion is the message. */
+@media (prefers-reduced-motion: reduce) {
+  :not(.cui-spinner):not([data-cui-motion='essential']),
+  :not(.cui-spinner):not([data-cui-motion='essential'])::before,
+  :not(.cui-spinner):not([data-cui-motion='essential'])::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ---- utilities.css ---- */
+/* ==========================================================================
+   Layout utilities. Deliberately small: a component kit, not a utility
+   framework. Compose pages with container + section + grid/stack/cluster.
+   ========================================================================== */
+
+.cui-container {
+  width: 100%;
+  max-width: var(--cui-container-max);
+  margin-inline: auto;
+  padding-inline: var(--cui-gutter);
+}
+
+.cui-container--narrow {
+  max-width: 860px;
+}
+
+.cui-section {
+  padding-block: var(--cui-section-padding, var(--cui-space-8));
+}
+
+.cui-section--subtle {
+  background: var(--cui-bg-subtle);
+}
+
+.cui-section--paper {
+  background: var(--cui-surface);
+}
+
+.cui-section--dark {
+  background: var(--cui-color-navy);
+  color: var(--cui-text);
+}
+
+/* minmax(0, 1fr) tracks: a plain 1fr never shrinks below its content's
+   min-content width, so one long word could push the grid past the edge. */
+.cui-grid {
+  display: grid;
+  gap: var(--cui-space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.cui-grid--2,
+.cui-grid--3,
+.cui-grid--4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.cui-grid--aside,
+.cui-grid--aside-start {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .cui-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cui-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cui-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cui-grid--aside {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+  .cui-grid--aside-start {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  }
+
+  /* Cap the column count at the item count, so three stats in a --4 grid
+     fill the row instead of leaving an empty track. */
+  .cui-grid--4:not(:has(> :nth-child(4))) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cui-grid--3:not(:has(> :nth-child(3))),
+  .cui-grid--4:not(:has(> :nth-child(3))) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cui-grid--2:not(:has(> :nth-child(2))),
+  .cui-grid--3:not(:has(> :nth-child(2))),
+  .cui-grid--4:not(:has(> :nth-child(2))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cui-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-4);
+}
+
+.cui-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cui-space-3);
+}
+
+.cui-text-center {
+  text-align: center;
+}
+
+.cui-align-left {
+  text-align: left;
+}
+.cui-align-center {
+  text-align: center;
+  margin-inline: auto;
+}
+.cui-align-right {
+  text-align: right;
+  margin-inline: auto 0;
+}
+
+.cui-eyebrow {
+  display: inline-block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: var(--cui-eyebrow-letter-spacing, 0.08em);
+  text-transform: uppercase;
+  color: var(--cui-eyebrow-color, var(--cui-text-secondary));
+  margin-bottom: var(--cui-space-2);
+}
+
+.cui-eyebrow--lined {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cui-space-3);
+}
+.cui-eyebrow--lined::before {
+  content: '';
+  flex: none;
+  width: 2.4rem;
+  height: 2px;
+  background: currentColor;
+}
+
+.cui-label {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cui-text-muted);
+}
+
+.cui-lead {
+  font-size: var(--cui-fz-lead);
+  line-height: 1.6;
+  color: var(--cui-lead-color, var(--cui-text-muted));
+}
+
+/* Long running text from a CMS: readable measure and vertical rhythm. */
+.cui-prose {
+  max-width: var(--cui-prose-max, 68ch);
+}
+.cui-prose > :first-child {
+  margin-top: 0;
+}
+.cui-prose > :last-child {
+  margin-bottom: 0;
+}
+.cui-prose :is(p, ul, ol, dl, table, figure, blockquote, pre) {
+  margin: 0 0 var(--cui-space-4);
+}
+.cui-prose h2 {
+  margin-top: var(--cui-space-7);
+}
+.cui-prose h3 {
+  margin-top: var(--cui-space-6);
+}
+.cui-prose h4 {
+  margin-top: var(--cui-space-5);
+}
+.cui-prose :is(ul, ol) {
+  padding-inline-start: 1.4em;
+}
+.cui-prose li + li {
+  margin-top: var(--cui-space-2);
+}
+.cui-prose :is(img, video) {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--cui-radius-md);
+}
+.cui-prose > blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--cui-space-4);
+  border-inline-start: 3px solid var(--cui-accent);
+  font-family: var(--cui-font-serif);
+  font-size: 1.15em;
+}
+.cui-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.cui-prose :is(th, td) {
+  padding: var(--cui-space-2) var(--cui-space-3);
+  border-bottom: 1px solid var(--cui-border);
+  text-align: start;
+  vertical-align: top;
+}
+.cui-prose :is(a, code) {
+  overflow-wrap: anywhere;
+}
+
+
+/* ---- components/button.css ---- */
+/* ==========================================================================
+   Buttons, button groups, close button.
+   Markup: <button class="cui-btn cui-btn--primary cui-btn--md">Label</button>
+   A link-styled action uses <a class="cui-btn …" href="…"> instead.
+   ========================================================================== */
+
+.cui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cui-space-2);
+  font-family: var(--cui-font-sans);
+  font-weight: var(--cui-btn-font-weight);
+  letter-spacing: -0.005em;
+  border-radius: var(--cui-btn-radius);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color var(--cui-duration) var(--cui-ease),
+    color var(--cui-duration) var(--cui-ease),
+    border-color var(--cui-duration) var(--cui-ease),
+    transform var(--cui-duration-fast) var(--cui-ease);
+  white-space: nowrap;
+}
+
+.cui-btn:active:not(:disabled, [aria-disabled='true']) {
+  transform: scale(0.97);
+}
+
+.cui-btn:disabled,
+.cui-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Sizes */
+.cui-btn--sm {
+  padding: 0.9rem 1.6rem;
+  font-size: 1.3rem;
+}
+.cui-btn--md {
+  padding: 1.3rem 2.6rem;
+  font-size: 1.5rem;
+}
+.cui-btn--lg {
+  padding: 1.6rem 3.2rem;
+  font-size: 1.7rem;
+}
+.cui-btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* The label is its own flex row, so slotted icons/spinners centre cleanly. */
+.cui-btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+}
+
+.cui-btn__icon {
+  flex: none;
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+  object-fit: contain;
+}
+
+/* Icon-only: square, as tall as a text button of the same size. The label
+   stays in the DOM visually hidden (keep an aria-label or visible text). */
+.cui-btn--icon-only {
+  box-sizing: content-box;
+  padding-inline: 0;
+}
+.cui-btn--icon-only.cui-btn--sm {
+  width: calc(var(--cui-lh-base) * 1em + 1.8rem); /* fallback before `lh` support */
+  width: calc(1lh + 1.8rem);
+}
+.cui-btn--icon-only.cui-btn--md {
+  width: calc(var(--cui-lh-base) * 1em + 2.6rem);
+  width: calc(1lh + 2.6rem);
+}
+.cui-btn--icon-only.cui-btn--lg {
+  width: calc(var(--cui-lh-base) * 1em + 3.2rem);
+  width: calc(1lh + 3.2rem);
+}
+.cui-btn--icon-only::before {
+  content: '\200b';
+  width: 0;
+  margin-right: calc(-1 * var(--cui-space-2));
+}
+
+/* Variants */
+.cui-btn--primary {
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+}
+.cui-btn--primary:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--cui-primary-hover);
+}
+
+.cui-btn--accent {
+  background: var(--cui-accent);
+  color: var(--cui-accent-contrast);
+}
+.cui-btn--accent:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--cui-accent-hover);
+}
+
+.cui-btn--quaternary {
+  background: var(--cui-color-violet);
+  color: var(--cui-color-white);
+}
+.cui-btn--quaternary:hover:not(:disabled, [aria-disabled='true']) {
+  filter: brightness(0.92);
+}
+
+.cui-btn--outline {
+  background: transparent;
+  border-color: var(--cui-primary);
+  color: var(--cui-primary);
+}
+.cui-btn--outline:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+}
+
+.cui-btn--ghost {
+  background: transparent;
+  color: var(--cui-text);
+  border-color: var(--cui-color-line-strong);
+}
+.cui-btn--ghost:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--cui-bg-muted);
+  border-color: var(--cui-border-strong);
+}
+
+.cui-btn--link {
+  background: transparent;
+  color: var(--cui-link);
+  padding-inline: 0;
+  border-radius: 0;
+}
+.cui-btn--link:hover:not(:disabled, [aria-disabled='true']) {
+  color: var(--cui-link-hover);
+  text-decoration: underline;
+}
+
+.cui-btn--danger {
+  background: var(--cui-color-danger);
+  color: var(--cui-color-white);
+}
+.cui-btn--danger:hover:not(:disabled, [aria-disabled='true']) {
+  filter: brightness(0.9);
+}
+
+/* On a dark band, ink-coloured outline/ghost/link variants switch to the
+   band's light text instead of vanishing. */
+[data-cui-theme='dark'] .cui-btn--outline,
+.cui-section--dark .cui-btn--outline {
+  border-color: var(--cui-heading);
+  color: var(--cui-heading);
+}
+[data-cui-theme='dark'] .cui-btn--outline:hover:not(:disabled),
+.cui-section--dark .cui-btn--outline:hover:not(:disabled) {
+  background: var(--cui-heading);
+  color: var(--cui-primary);
+}
+[data-cui-theme='dark'] .cui-btn--ghost,
+.cui-section--dark .cui-btn--ghost {
+  color: var(--cui-heading);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+[data-cui-theme='dark'] .cui-btn--ghost:hover:not(:disabled),
+.cui-section--dark .cui-btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--cui-heading);
+}
+[data-cui-theme='dark'] .cui-btn--link,
+.cui-section--dark .cui-btn--link {
+  color: var(--cui-link);
+}
+
+/* Busy state: the spinner replaces the icon so the label does not jump. */
+.cui-btn__spinner {
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: cui-btn-spin 0.7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cui-btn__spinner {
+    animation-duration: 1.4s;
+  }
+}
+@keyframes cui-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Button group: one visually joined control ---- */
+
+.cui-btn-group {
+  display: inline-flex;
+}
+
+.cui-btn-group--vertical {
+  flex-direction: column;
+}
+
+.cui-btn-group .cui-btn {
+  border-radius: 0;
+}
+
+.cui-btn-group:not(.cui-btn-group--vertical) .cui-btn:not(:last-child) {
+  border-right: 1.5px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.cui-btn-group--vertical .cui-btn:not(:last-child) {
+  border-bottom: 1.5px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.cui-btn-group:not(.cui-btn-group--vertical) .cui-btn:first-child {
+  border-top-left-radius: var(--cui-radius-md);
+  border-bottom-left-radius: var(--cui-radius-md);
+}
+.cui-btn-group:not(.cui-btn-group--vertical) .cui-btn:last-child {
+  border-top-right-radius: var(--cui-radius-md);
+  border-bottom-right-radius: var(--cui-radius-md);
+}
+
+.cui-btn-group--vertical .cui-btn:first-child {
+  border-top-left-radius: var(--cui-radius-md);
+  border-top-right-radius: var(--cui-radius-md);
+}
+.cui-btn-group--vertical .cui-btn:last-child {
+  border-bottom-left-radius: var(--cui-radius-md);
+  border-bottom-right-radius: var(--cui-radius-md);
+}
+
+/* ---- Close button (Alert, Modal, Toast) ---- */
+
+.cui-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--cui-radius-md);
+  background: transparent;
+  color: var(--cui-text);
+  cursor: pointer;
+  opacity: 0.65;
+  transition:
+    opacity var(--cui-duration) var(--cui-ease),
+    background-color var(--cui-duration) var(--cui-ease);
+}
+
+.cui-close:hover {
+  opacity: 1;
+  background: var(--cui-bg-muted);
+}
+
+.cui-close--dark {
+  color: var(--cui-color-white);
+}
+.cui-close--dark:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* ---- components/feedback.css ---- */
+/* ==========================================================================
+   Feedback: Badge, Alert, Progress, Spinner, Status dot, Toast.
+   ========================================================================== */
+
+/* ---- Badge ---- */
+
+.cui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--cui-radius-sm);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+}
+
+.cui-badge--pill {
+  border-radius: var(--cui-radius-pill);
+}
+
+.cui-badge--neutral {
+  background: var(--cui-bg-muted);
+  color: var(--cui-text);
+}
+.cui-badge--primary {
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+}
+.cui-badge--accent {
+  background: var(--cui-accent);
+  color: var(--cui-accent-contrast);
+}
+.cui-badge--info {
+  background: var(--cui-info-bg);
+  color: var(--cui-info-text);
+}
+.cui-badge--success {
+  background: var(--cui-success-bg);
+  color: var(--cui-success-text);
+}
+.cui-badge--warning {
+  background: var(--cui-warning-bg);
+  color: var(--cui-warning-text);
+}
+.cui-badge--danger {
+  background: var(--cui-danger-bg);
+  color: var(--cui-danger-text);
+}
+.cui-badge--outline {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--cui-text);
+}
+
+/* ---- Alert ----
+   role="status" for info/success/neutral, role="alert" for warning/danger.
+   The variant is also said in words (visually hidden prefix), not only by
+   colour and icon. */
+
+.cui-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cui-space-3);
+  padding: var(--cui-space-4);
+  border-radius: var(--cui-radius-md);
+  border: 1.5px solid transparent;
+  border-left-width: 4px;
+  font-size: 1.4rem;
+  line-height: 1.55;
+}
+
+.cui-alert__icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.cui-alert__title {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+}
+
+.cui-alert__text {
+  flex: 1;
+}
+.cui-alert__text > :last-child {
+  margin-bottom: 0;
+}
+
+.cui-alert__close {
+  margin: -0.4rem -0.4rem -0.4rem auto;
+  flex-shrink: 0;
+}
+
+.cui-alert--info {
+  background: var(--cui-info-bg);
+  border-color: var(--cui-color-teal);
+  color: var(--cui-info-text);
+}
+.cui-alert--success {
+  background: var(--cui-success-bg);
+  border-color: var(--cui-color-success);
+  color: var(--cui-success-text);
+}
+.cui-alert--warning {
+  background: var(--cui-warning-bg);
+  border-color: var(--cui-color-warning);
+  color: var(--cui-warning-text);
+}
+.cui-alert--danger {
+  background: var(--cui-danger-bg);
+  border-color: var(--cui-color-danger);
+  color: var(--cui-danger-text);
+}
+.cui-alert--neutral {
+  background: var(--cui-bg-subtle);
+  border-color: var(--cui-border);
+  color: var(--cui-text);
+}
+
+/* ---- Progress bar ----
+   <div class="cui-progress" role="progressbar" aria-valuenow="40"
+        aria-valuemin="0" aria-valuemax="100" aria-label="Upload">
+     <div class="cui-progress__bar cui-progress__bar--primary" style="width:40%"></div>
+   </div> */
+
+.cui-progress-wrap {
+  width: 100%;
+}
+
+.cui-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+/* The track's outline shows where 100 % is; fills keep 3:1 against it. */
+.cui-progress {
+  width: 100%;
+  height: 1.2rem;
+  background: var(--cui-bg-muted);
+  border: 1px solid var(--cui-border-control);
+  border-radius: var(--cui-radius-pill);
+  overflow: hidden;
+}
+
+.cui-progress__bar {
+  height: 100%;
+  border-radius: var(--cui-radius-pill);
+  transition: width var(--cui-duration-slow) var(--cui-ease);
+}
+
+.cui-progress__bar--primary {
+  background: var(--cui-primary);
+}
+.cui-progress__bar--accent {
+  background: var(--cui-accent);
+  box-shadow: inset 0 0 0 1px var(--cui-accent-contrast);
+}
+.cui-progress__bar--success {
+  background: var(--cui-text-success);
+}
+.cui-progress__bar--warning {
+  background: var(--cui-text-warning);
+}
+.cui-progress__bar--danger {
+  background: var(--cui-text-danger);
+}
+
+.cui-progress__bar--striped {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.25) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.25) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1.6rem 1.6rem;
+}
+
+/* ---- Spinner ----
+   role="status" with visually hidden text, so it is announced once. */
+
+.cui-spinner {
+  display: inline-block;
+  border-radius: 50%;
+  border: 3px solid var(--cui-bg-muted);
+  border-top-color: var(--cui-color-teal);
+  animation: cui-spin 0.7s linear infinite;
+}
+
+.cui-spinner--sm {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-width: 2px;
+}
+.cui-spinner--md {
+  width: 2.8rem;
+  height: 2.8rem;
+}
+.cui-spinner--lg {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-width: 4px;
+}
+
+@keyframes cui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cui-spinner {
+    animation-duration: 1.4s;
+  }
+}
+
+/* ---- Status dot ----
+   <span class="cui-status-dot">
+     <span class="cui-status-dot__dot cui-status-dot__dot--online" aria-hidden="true"></span>
+     <span class="cui-status-dot__label">Online</span>
+   </span> */
+
+.cui-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.4rem;
+  color: var(--cui-text);
+}
+
+.cui-status-dot__dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--cui-color-grey-500);
+}
+
+.cui-status-dot__dot--pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.4;
+  animation: cui-status-pulse 1.8s ease-out infinite;
+}
+
+.cui-status-dot__dot--neutral {
+  background: var(--cui-color-grey-500);
+}
+.cui-status-dot__dot--online,
+.cui-status-dot__dot--success {
+  background: var(--cui-color-success);
+}
+.cui-status-dot__dot--offline {
+  background: var(--cui-color-grey-300);
+}
+.cui-status-dot__dot--busy,
+.cui-status-dot__dot--danger {
+  background: var(--cui-color-danger);
+}
+.cui-status-dot__dot--away,
+.cui-status-dot__dot--warning {
+  background: var(--cui-color-warning);
+}
+
+@keyframes cui-status-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cui-status-dot__dot--pulse::after {
+    animation: none;
+  }
+}
+
+/* ---- Toast ----
+   Rendered by CivicUI.toast() into a container. The regions are always in
+   the DOM (aria-live), so inserted toasts are actually announced. */
+
+.cui-toast-container {
+  position: fixed;
+  z-index: var(--cui-z-toast);
+  padding: var(--cui-space-4);
+  pointer-events: none;
+}
+
+.cui-toast-container--top-right {
+  top: 0;
+  right: 0;
+}
+.cui-toast-container--top-left {
+  top: 0;
+  left: 0;
+}
+.cui-toast-container--bottom-right {
+  bottom: 0;
+  right: 0;
+}
+.cui-toast-container--bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.cui-toast-region {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cui-space-2);
+}
+
+.cui-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cui-space-3);
+  min-width: 280px;
+  max-width: 380px;
+  padding: var(--cui-space-3) var(--cui-space-3) var(--cui-space-3) var(--cui-space-4);
+  background: var(--cui-surface-raised);
+  border-left: 4px solid var(--cui-color-teal);
+  border-radius: var(--cui-radius-md);
+  box-shadow: var(--cui-shadow-lg);
+  font-size: 1.35rem;
+  pointer-events: auto;
+  animation: cui-toast-in var(--cui-duration-slow) var(--cui-ease);
+}
+
+.cui-toast__title {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+}
+
+.cui-toast__body {
+  flex: 1;
+}
+
+.cui-toast--success {
+  border-left-color: var(--cui-color-success);
+}
+.cui-toast--warning {
+  border-left-color: var(--cui-color-warning);
+}
+.cui-toast--danger {
+  border-left-color: var(--cui-color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cui-toast {
+    animation: none;
+  }
+}
+
+@keyframes cui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ---- components/avatar.css ---- */
+/* Avatar: image with an initials fallback and an optional presence dot.
+   Decorative use: alt="" (or aria-hidden) when the name is already visible
+   next to it. */
+
+.cui-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+  background: var(--cui-color-navy-700);
+  color: var(--cui-color-white);
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.cui-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.cui-avatar--circle {
+  border-radius: 50%;
+}
+.cui-avatar--square {
+  border-radius: var(--cui-radius-md);
+}
+
+.cui-avatar--sm {
+  width: 2.8rem;
+  height: 2.8rem;
+  font-size: 1.1rem;
+}
+.cui-avatar--md {
+  width: 3.8rem;
+  height: 3.8rem;
+  font-size: 1.4rem;
+}
+.cui-avatar--lg {
+  width: 5.2rem;
+  height: 5.2rem;
+  font-size: 1.8rem;
+}
+.cui-avatar--xl {
+  width: 7.2rem;
+  height: 7.2rem;
+  font-size: 2.4rem;
+}
+
+.cui-avatar__status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 30%;
+  height: 30%;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--cui-bg);
+  overflow: hidden;
+}
+.cui-avatar__status--neutral {
+  background: var(--cui-color-grey-500);
+}
+.cui-avatar__status--online,
+.cui-avatar__status--success {
+  background: var(--cui-color-success);
+}
+.cui-avatar__status--offline {
+  background: var(--cui-color-grey-500);
+}
+.cui-avatar__status--busy,
+.cui-avatar__status--danger {
+  background: var(--cui-color-danger);
+}
+.cui-avatar__status--away,
+.cui-avatar__status--warning {
+  background: var(--cui-color-warning);
+}
+
+/* Shapes, so the status does not rest on colour alone (WCAG 1.4.1). */
+.cui-avatar__status--offline {
+  background: var(--cui-bg);
+  box-shadow: inset 0 0 0 2px var(--cui-color-grey-500);
+}
+.cui-avatar__status--busy::after,
+.cui-avatar__status--danger::after,
+.cui-avatar__status--away::after,
+.cui-avatar__status--warning::after {
+  content: '';
+  position: absolute;
+}
+.cui-avatar__status--busy::after,
+.cui-avatar__status--danger::after {
+  left: 20%;
+  right: 20%;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: var(--cui-text-on-dark);
+}
+.cui-avatar__status--away::after,
+.cui-avatar__status--warning::after {
+  top: -10%;
+  left: -10%;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: var(--cui-bg);
+}
+
+
+/* ---- components/placeholder.css ---- */
+/* Skeleton loading block. aria-hidden by default: announce loading state in
+   text elsewhere (e.g. a live region) instead of exposing shimmer bars. */
+
+.cui-placeholder {
+  display: inline-block;
+  background: var(--cui-bg-muted);
+}
+
+.cui-placeholder--sm {
+  border-radius: var(--cui-radius-sm);
+}
+.cui-placeholder--md {
+  border-radius: var(--cui-radius-md);
+}
+.cui-placeholder--lg {
+  border-radius: var(--cui-radius-lg);
+}
+.cui-placeholder--pill {
+  border-radius: var(--cui-radius-pill);
+}
+
+.cui-placeholder--animated {
+  background: linear-gradient(90deg, var(--cui-bg-muted) 25%, var(--cui-border) 37%, var(--cui-bg-muted) 63%);
+  background-size: 400% 100%;
+  animation: cui-placeholder-shimmer 1.6s ease infinite;
+}
+
+@keyframes cui-placeholder-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cui-placeholder--animated {
+    animation: none;
+  }
+}
+
+
+/* ---- components/card.css ---- */
+/* ==========================================================================
+   Card: teaser (grid), list row (row) and person layouts.
+   Whole-card links are one <a>: never nest an email/phone/meta link inside.
+   ========================================================================== */
+
+.cui-card {
+  display: flex;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform var(--cui-duration) var(--cui-ease),
+    box-shadow var(--cui-duration) var(--cui-ease),
+    border-color var(--cui-duration) var(--cui-ease);
+}
+
+/* Appearances */
+.cui-card--default {
+  background: var(--cui-surface);
+  box-shadow: var(--cui-shadow-sm);
+}
+.cui-card--outlined {
+  background: var(--cui-surface);
+  border: 1px solid var(--cui-border);
+}
+.cui-card--flat {
+  background: transparent;
+}
+
+/* Coloured card (set --cui-card-bg/--cui-card-text/--cui-card-heading, or
+   use it together with data-cui-theme="dark"). */
+.cui-card--themed {
+  background: var(--cui-card-bg);
+  color: var(--cui-card-text);
+  border-color: transparent;
+}
+.cui-card--themed .cui-card__title,
+.cui-card--themed .cui-card__name {
+  color: var(--cui-card-heading);
+}
+.cui-card--themed .cui-card__content,
+.cui-card--themed .cui-card__subtitle,
+.cui-card--themed .cui-card__text {
+  color: var(--cui-card-text);
+}
+
+/* Accent edge */
+.cui-card--accent-top {
+  border-top: 4px solid var(--cui-card-accent, var(--cui-accent));
+}
+.cui-card--accent-start {
+  border-inline-start: 4px solid var(--cui-card-accent, var(--cui-accent));
+}
+
+.cui-card__number {
+  display: block;
+  margin-bottom: var(--cui-space-2);
+  font-family: var(--cui-font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cui-text-secondary);
+}
+.cui-card--themed .cui-card__number {
+  color: var(--cui-card-heading);
+}
+
+.cui-card__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: var(--cui-space-4);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--cui-link);
+}
+.cui-card--themed .cui-card__action {
+  color: var(--cui-card-heading);
+}
+.cui-card__action-icon {
+  transition: transform var(--cui-duration) var(--cui-ease);
+}
+a.cui-card:hover .cui-card__action-icon {
+  transform: translateX(3px);
+}
+
+/* ---- Grid: vertical card, image on top ---- */
+.cui-card--grid {
+  flex-direction: column;
+  border-radius: var(--cui-radius-lg);
+  overflow: hidden;
+  height: 100%;
+}
+a.cui-card--grid:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--cui-shadow-md);
+}
+.cui-card__media--cover {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--cui-bg-muted);
+}
+.cui-card__media--cover img,
+.cui-card__media--cover svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cui-card--grid .cui-card__body {
+  padding: var(--cui-space-5);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.cui-card__content {
+  flex: 1;
+  color: var(--cui-text-muted);
+  font-size: 1.4rem;
+}
+.cui-card__footer {
+  margin-top: var(--cui-space-4);
+}
+
+/* ---- Row: horizontal list row ---- */
+.cui-card--row {
+  gap: var(--cui-space-5);
+  padding-block: var(--cui-space-5);
+  border-bottom: 1px solid var(--cui-border);
+  background: none;
+  box-shadow: none;
+}
+.cui-card--row:first-child {
+  padding-top: 0;
+}
+.cui-card__media--row {
+  flex-shrink: 0;
+  width: 160px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--cui-radius-md);
+  overflow: hidden;
+  background: var(--cui-bg-muted);
+}
+.cui-card__media--row img,
+.cui-card__media--row svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cui-card--row .cui-card__body {
+  flex: 1;
+  min-width: 0;
+}
+.cui-card__row-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-3);
+  font-size: 1.2rem;
+  color: var(--cui-text-muted);
+  margin-bottom: 0.6rem;
+}
+.cui-card__category {
+  color: var(--cui-text-secondary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+a.cui-card--row:hover .cui-card__title {
+  color: var(--cui-link);
+}
+.cui-card__text {
+  margin: 0;
+  color: var(--cui-text-muted);
+  font-size: 1.4rem;
+  max-width: 68ch;
+}
+@media (max-width: 640px) {
+  .cui-card--row {
+    flex-direction: column;
+  }
+  .cui-card__media--row {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Shared title */
+.cui-card__title {
+  margin: 0 0 0.6rem;
+  font-size: 2rem;
+}
+.cui-card--grid .cui-card__title {
+  margin: 0 0 var(--cui-space-2);
+}
+.cui-card__title--inline {
+  display: block;
+  font-family: var(--cui-font-heading);
+  font-size: 1.5rem;
+  font-weight: var(--cui-heading-weight);
+  letter-spacing: var(--cui-heading-letter-spacing);
+  margin: 0;
+}
+
+/* ---- Person ---- */
+.cui-card--person {
+  gap: var(--cui-space-4);
+  align-items: flex-start;
+  padding: var(--cui-space-4);
+  border-radius: var(--cui-radius-lg);
+}
+.cui-card--person .cui-card__body {
+  flex: 1;
+  min-width: 0;
+}
+.cui-card__name {
+  display: block;
+  font-family: var(--cui-font-heading);
+  font-weight: var(--cui-heading-weight);
+  letter-spacing: var(--cui-heading-letter-spacing);
+  font-size: 1.6rem;
+}
+.cui-card__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 1.3rem;
+  color: var(--cui-text-muted);
+}
+a.cui-card--person:hover {
+  box-shadow: var(--cui-shadow-md);
+  transform: translateY(-2px);
+}
+.cui-card--person .cui-card__meta {
+  list-style: none;
+  margin: var(--cui-space-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 1.3rem;
+}
+.cui-card--person .cui-card__meta a,
+.cui-card__contact a {
+  color: var(--cui-link);
+  overflow-wrap: anywhere;
+}
+.cui-card__contact {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.4rem var(--cui-space-3);
+  margin: var(--cui-space-3) 0 0;
+  font-size: 1.3rem;
+}
+.cui-card__contact dt {
+  font-weight: 700;
+  color: var(--cui-text-muted);
+}
+.cui-card__contact dd {
+  margin: 0;
+  min-width: 0;
+}
+
+
+/* ---- components/quote.css ---- */
+/* Quote: figure > blockquote + figcaption. Appearances: mark (large quote
+   mark), border (inline pull-quote), card (raised box). */
+
+:where(.cui-quote) {
+  margin: 0;
+}
+.cui-quote__mark {
+  display: block;
+  color: var(--cui-quote-accent, var(--cui-color-yellow));
+  margin-bottom: var(--cui-space-3);
+}
+.cui-quote__text {
+  margin: 0;
+  max-width: 40ch;
+  font-family: var(--cui-font-serif);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cui-heading);
+}
+.cui-quote--lg .cui-quote__text {
+  font-size: clamp(2.2rem, 2vw + 1.4rem, 3.2rem);
+}
+.cui-quote--md .cui-quote__text {
+  font-size: 1.9rem;
+  max-width: 60ch;
+}
+.cui-quote--md .cui-quote__mark {
+  width: 28px;
+  height: 21px;
+}
+.cui-quote__text p {
+  margin: 0 0 var(--cui-space-3);
+}
+.cui-quote__text p:last-child {
+  margin-bottom: 0;
+}
+.cui-quote__author strong {
+  font-family: var(--cui-font-heading);
+  font-weight: var(--cui-heading-weight);
+}
+.cui-quote__author {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-3);
+  margin-top: var(--cui-space-5);
+  font-size: 1.4rem;
+  color: var(--cui-text-muted);
+}
+.cui-quote__avatar {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.cui-quote__role {
+  display: block;
+  font-size: 1.3rem;
+}
+
+/* border: inline pull-quote inside running text */
+.cui-quote--border {
+  padding: var(--cui-space-4) var(--cui-space-5);
+  border-inline-start: 4px solid var(--cui-quote-accent, var(--cui-accent));
+  background: var(--cui-bg-subtle);
+  border-radius: 0 var(--cui-radius-md) var(--cui-radius-md) 0;
+}
+.cui-quote--border .cui-quote__text {
+  font-weight: 500;
+}
+.cui-quote--border .cui-quote__author {
+  margin-top: var(--cui-space-3);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cui-quote--border .cui-quote__author strong {
+  font-family: inherit;
+  font-weight: 700;
+}
+
+/* card: a raised box */
+.cui-quote--card {
+  padding: var(--cui-space-6);
+  background: var(--cui-surface-raised);
+  border-radius: var(--cui-radius-lg);
+  box-shadow: var(--cui-shadow-sm);
+}
+
+.cui-quote.cui-align-center .cui-quote__mark,
+.cui-quote.cui-align-center .cui-quote__text {
+  margin-inline: auto;
+}
+.cui-quote.cui-align-right .cui-quote__mark,
+.cui-quote.cui-align-right .cui-quote__text {
+  margin-inline: auto 0;
+}
+.cui-quote.cui-align-center .cui-quote__author {
+  justify-content: center;
+}
+.cui-quote.cui-align-right .cui-quote__author {
+  justify-content: flex-end;
+}
+
+
+/* ---- components/description-list.css ---- */
+/* Description list: real <dl> term/value pairs.
+   <dl class="cui-description-list cui-description-list--inline">
+     <div class="cui-description-list__row">
+       <dt class="cui-description-list__term">IBAN</dt>
+       <dd class="cui-description-list__value">…</dd>
+     </div>
+   </dl> */
+
+.cui-description-list {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.cui-description-list--sm {
+  font-size: 1.4rem;
+}
+.cui-description-list--lg {
+  font-size: 1.8rem;
+}
+.cui-description-list__term {
+  font-weight: 700;
+  color: var(--cui-text-muted);
+}
+.cui-description-list__value {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+  margin: 0;
+  color: var(--cui-text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cui-description-list__value--emphasis {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: var(--cui-heading);
+}
+.cui-description-list__link {
+  color: var(--cui-link);
+}
+.cui-description-list__link:hover {
+  color: var(--cui-link-hover);
+}
+
+/* inline: one grid for all rows, so every value starts on the same line */
+.cui-description-list--inline {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--cui-space-5);
+  row-gap: var(--cui-space-2);
+}
+.cui-description-list--inline .cui-description-list__row {
+  display: contents;
+}
+@media (max-width: 479px) {
+  .cui-description-list--inline {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+  .cui-description-list--inline .cui-description-list__value {
+    margin-bottom: var(--cui-space-3);
+  }
+}
+
+/* stacked: small uppercase term above the value */
+.cui-description-list--stacked .cui-description-list__row + .cui-description-list__row {
+  margin-top: var(--cui-space-4);
+}
+.cui-description-list--stacked .cui-description-list__term {
+  margin-bottom: var(--cui-space-1);
+  font-size: 0.75em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cui-description-list__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border: 1px solid var(--cui-border);
+  border-radius: var(--cui-radius-md);
+  background: transparent;
+  color: var(--cui-text-muted);
+  cursor: pointer;
+}
+.cui-description-list__copy:hover {
+  color: var(--cui-text);
+  border-color: var(--cui-border-strong);
+}
+
+
+/* ---- components/list-group.css ---- */
+/* List group: links or static rows.
+   <ul class="cui-list-group">
+     <li><a class="cui-list-group__item" href="…">…</a></li>
+   </ul> */
+
+.cui-list-group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--cui-border);
+  border-radius: var(--cui-radius-md);
+  overflow: hidden;
+}
+
+.cui-list-group--flush {
+  border: none;
+  border-radius: 0;
+}
+
+.cui-list-group__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cui-space-3);
+  padding: var(--cui-space-3) var(--cui-space-4);
+  background: var(--cui-surface);
+  border-bottom: 1px solid var(--cui-border);
+  text-decoration: none;
+  color: var(--cui-text);
+  font-size: 1.4rem;
+  transition: background-color var(--cui-duration-fast) var(--cui-ease);
+}
+
+.cui-list-group li:last-child .cui-list-group__item {
+  border-bottom: none;
+}
+
+a.cui-list-group__item:not(.cui-list-group__item--active):hover {
+  background: var(--cui-bg-subtle);
+}
+
+.cui-list-group__desc {
+  display: block;
+  color: var(--cui-text-muted);
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+
+.cui-list-group__item--active {
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+}
+
+a.cui-list-group__item--active:hover {
+  background: var(--cui-primary-hover);
+}
+
+.cui-list-group__item--active .cui-list-group__desc {
+  color: color-mix(in srgb, var(--cui-primary-contrast) 72%, transparent);
+}
+
+.cui-list-group__item--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.cui-list-group__badge {
+  flex-shrink: 0;
+}
+
+
+/* ---- components/empty-state.css ---- */
+/* Empty state: zero-data placeholder for a table, search or dashboard.
+   Use size="page" styling via .cui-empty-state--page for a whole-page 404. */
+
+.cui-empty-state__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--cui-text-muted);
+}
+.cui-empty-state--panel .cui-empty-state__inner {
+  padding: var(--cui-space-7) var(--cui-space-4);
+}
+
+.cui-empty-state__icon {
+  display: inline-flex;
+  color: var(--cui-color-grey-500);
+  margin-bottom: var(--cui-space-4);
+}
+
+.cui-empty-state__title {
+  margin: 0 0 var(--cui-space-2);
+  font-size: 1.8rem;
+  color: var(--cui-heading);
+}
+
+.cui-empty-state__text {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 1.4rem;
+}
+
+.cui-empty-state__actions {
+  margin-top: var(--cui-space-5);
+  display: flex;
+  gap: var(--cui-space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* page: a whole page's content (404, "no events") */
+.cui-empty-state--page .cui-empty-state__icon svg {
+  width: 72px;
+  height: 72px;
+}
+.cui-empty-state--page .cui-empty-state__title {
+  font-size: clamp(2.8rem, 2vw + 2rem, 4rem);
+  margin-bottom: var(--cui-space-3);
+}
+.cui-empty-state--page .cui-empty-state__text {
+  max-width: 52ch;
+  font-size: 1.7rem;
+}
+.cui-empty-state--page .cui-empty-state__actions {
+  margin-top: var(--cui-space-6);
+}
+
+
+/* ---- components/stat-card.css ---- */
+/* Stat card: one key figure, an optional trend delta and progress.
+   .cui-stat-card--dashboard (KPI tile) / --highlight (figure in a page). */
+
+.cui-stat-card {
+  background: var(--cui-surface);
+  border: 1px solid var(--cui-border);
+  border-radius: var(--cui-radius-lg);
+  padding: var(--cui-space-5);
+}
+
+.cui-stat-card--highlight {
+  padding: var(--cui-space-6);
+  border-top: 4px solid var(--cui-stat-card-accent, var(--cui-accent));
+  box-shadow: var(--cui-shadow-sm);
+}
+.cui-stat-card--highlight .cui-stat-card__label {
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cui-stat-card--highlight .cui-stat-card__value {
+  font-family: var(--cui-font-heading);
+  font-size: clamp(3.6rem, 2vw + 2.8rem, 4.8rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.cui-stat-card__progress {
+  margin-top: var(--cui-space-4);
+}
+.cui-stat-card__action {
+  margin-top: var(--cui-space-4);
+}
+.cui-stat-card--highlight .cui-stat-card__action {
+  width: 100%;
+}
+
+.cui-stat-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cui-space-3);
+}
+
+.cui-stat-card__label {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--cui-text-muted);
+}
+
+.cui-stat-card__icon {
+  display: inline-flex;
+  color: var(--cui-text-secondary);
+  flex-shrink: 0;
+}
+.cui-stat-card__icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.cui-stat-card__value {
+  margin: var(--cui-space-2) 0 0;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--cui-heading);
+  line-height: 1.1;
+}
+
+.cui-stat-card__trend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: var(--cui-space-3) 0 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.cui-stat-card__trend--good {
+  color: var(--cui-text-success);
+}
+.cui-stat-card__trend--bad {
+  color: var(--cui-text-danger);
+}
+.cui-stat-card__trend--flat {
+  color: var(--cui-text-muted);
+}
+
+.cui-stat-card__trend-label {
+  font-weight: 400;
+  color: var(--cui-text-muted);
+}
+
+
+/* ---- components/timeline.css ---- */
+/* Timeline: a vertical list of events. Use a real <ol> so order is exposed
+   to assistive technology. <span class="cui-timeline__marker" aria-hidden="true">. */
+
+.cui-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cui-timeline__item {
+  position: relative;
+  display: flex;
+  gap: var(--cui-space-5);
+  padding-bottom: var(--cui-space-6);
+  padding-left: var(--cui-space-2);
+}
+
+.cui-timeline__item::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--cui-space-2) + 5px);
+  top: 1.6rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--cui-border);
+}
+
+.cui-timeline__item:last-child::before {
+  display: none;
+}
+
+.cui-timeline__marker {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  margin-top: 0.5rem;
+  border-radius: 50%;
+  background: var(--cui-color-yellow);
+  border: 2px solid var(--cui-primary);
+  z-index: 1;
+}
+
+.cui-timeline__date {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cui-text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.cui-timeline__title {
+  font-size: 1.8rem;
+  margin: 0 0 0.4rem;
+}
+
+.cui-timeline__text {
+  margin: 0;
+  color: var(--cui-text-muted);
+  font-size: 1.4rem;
+}
+
+
+/* ---- components/table.css ---- */
+/* ==========================================================================
+   Data table. Plain semantic <table>: no sorting/filtering JavaScript.
+   Use <caption> (visually hidden if the heading above already names it),
+   <th scope="col"> and <th scope="row">. Numeric cells get .cui-table__num.
+   ========================================================================== */
+
+.cui-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cui-border);
+  border-radius: var(--cui-radius-md);
+  background: var(--cui-surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+.cui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cui-table__caption {
+  text-align: left;
+  padding: var(--cui-space-3) var(--cui-space-4);
+  font-weight: 700;
+  color: var(--cui-heading);
+  border-bottom: 1px solid var(--cui-border);
+}
+
+.cui-table th,
+.cui-table td {
+  padding: var(--cui-space-3) var(--cui-space-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--cui-border);
+}
+
+.cui-table thead th {
+  background: var(--cui-bg-subtle);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cui-text-muted);
+  white-space: nowrap;
+}
+
+.cui-table tbody th {
+  font-weight: 600;
+  color: var(--cui-heading);
+}
+
+.cui-table tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.cui-table tbody tr:hover {
+  background: var(--cui-bg-subtle);
+}
+
+.cui-table__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.cui-table--compact th,
+.cui-table--compact td {
+  padding: var(--cui-space-2) var(--cui-space-3);
+}
+
+.cui-table--striped tbody tr:nth-child(even) {
+  background: var(--cui-bg-subtle);
+}
+
+/* A sticky header keeps the column labels visible in long tables. */
+.cui-table--sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* Highlight the row the user is currently working on. */
+.cui-table tr[aria-current='true'] {
+  background: var(--cui-bg-muted);
+}
+
+
+/* ---- components/forms.css ---- */
+/* ==========================================================================
+   Forms. Every control keeps its native element: inputs, select, checkbox,
+   radio. The visual control is an extra span; state and semantics stay
+   native. Always connect label, hint and error with for/id + aria-describedby.
+   ========================================================================== */
+
+/* ---- Text control (input / textarea) ---- */
+
+.cui-field__control {
+  width: 100%;
+  padding: 1.1rem 1.4rem;
+  border: 1.5px solid var(--cui-border-control);
+  border-radius: var(--cui-radius-md);
+  background: var(--cui-surface);
+  font-size: 1.5rem;
+  font-family: inherit;
+  transition:
+    border-color var(--cui-duration) var(--cui-ease),
+    box-shadow var(--cui-duration) var(--cui-ease);
+}
+
+textarea.cui-field__control {
+  resize: vertical;
+}
+
+.cui-field__control:hover {
+  border-color: var(--cui-text-muted);
+}
+
+.cui-field__control:focus {
+  border-color: var(--cui-color-teal);
+}
+
+/* Quiet focus halo: the border already carries focus; transparent outline
+   is the forced-colors fallback where box-shadow is dropped. */
+.cui-field__control:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-color: var(--cui-color-teal);
+  box-shadow: 0 0 0 3px rgba(2, 118, 127, 0.16);
+}
+
+/* Chrome/Safari autofill tint, overridden back to the field surface. */
+.cui-field__control:-webkit-autofill,
+.cui-field__control:-webkit-autofill:hover,
+.cui-field__control:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--cui-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--cui-surface) inset;
+  box-shadow: 0 0 0 1000px var(--cui-surface) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.cui-field__control:disabled {
+  background: var(--cui-bg-muted);
+  cursor: not-allowed;
+}
+
+.cui-field__control--error {
+  border-color: var(--cui-color-danger);
+}
+
+/* ---- Floating label ----
+   <div class="cui-floating">
+     <input class="cui-floating__control" placeholder=" " …>
+     <label class="cui-floating__label">…</label>
+   </div>
+   CSS-only: :placeholder-shown drives the floated state. */
+
+.cui-floating {
+  position: relative;
+}
+
+.cui-floating__control {
+  width: 100%;
+  height: var(--cui-floating-height, 5.6rem);
+  padding: var(--cui-floating-padding-top, 2rem) var(--cui-floating-padding-x, 1.4rem)
+    var(--cui-floating-padding-bottom, 0.6rem);
+  border: 1.5px solid var(--cui-border-control);
+  border-radius: var(--cui-radius-md);
+  background: var(--cui-surface);
+  font-size: var(--cui-floating-font-size, 1.5rem);
+  font-family: inherit;
+  transition:
+    border-color var(--cui-duration) var(--cui-ease),
+    box-shadow var(--cui-duration) var(--cui-ease);
+}
+
+.cui-floating--multiline .cui-floating__control {
+  height: auto;
+  padding-top: calc(var(--cui-floating-padding-top, 2rem) + 0.6rem);
+  resize: vertical;
+}
+
+.cui-floating__control:focus {
+  border-color: var(--cui-color-teal);
+}
+.cui-floating__control:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(2, 118, 127, 0.16);
+}
+
+.cui-floating__control:-webkit-autofill,
+.cui-floating__control:-webkit-autofill:hover,
+.cui-floating__control:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--cui-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--cui-surface) inset;
+  box-shadow: 0 0 0 1000px var(--cui-surface) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.cui-floating--error .cui-floating__control {
+  border-color: var(--cui-color-danger);
+}
+
+.cui-floating__label {
+  position: absolute;
+  left: var(--cui-floating-padding-x, 1.4rem);
+  top: var(--cui-floating-label-top, 1.8rem);
+  font-size: var(--cui-floating-font-size, 1.5rem);
+  color: var(--cui-text-muted);
+  pointer-events: none;
+  transform-origin: left top;
+  transition:
+    transform var(--cui-duration) var(--cui-ease),
+    color var(--cui-duration) var(--cui-ease);
+}
+
+.cui-floating__control:focus + .cui-floating__label,
+.cui-floating__control:not(:placeholder-shown) + .cui-floating__label {
+  transform: translateY(var(--cui-floating-label-shift, -1rem)) scale(0.75);
+  color: var(--cui-text-secondary);
+}
+.cui-floating--error .cui-floating__label {
+  color: var(--cui-text-danger);
+}
+
+.cui-floating__hint {
+  margin: 0.6rem 0 0;
+}
+.cui-floating__error {
+  margin: 0.6rem 0 0;
+  font-size: 1.2rem;
+  color: var(--cui-text-danger);
+  font-weight: 600;
+}
+
+/* ---- Select: styled native control ---- */
+
+.cui-select {
+  position: relative;
+}
+
+.cui-select__control {
+  width: 100%;
+  padding: 1.1rem 3.6rem 1.1rem 1.4rem;
+  border: 1.5px solid var(--cui-border-control);
+  border-radius: var(--cui-radius-md);
+  background: var(--cui-surface);
+  font-size: 1.5rem;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    border-color var(--cui-duration) var(--cui-ease),
+    box-shadow var(--cui-duration) var(--cui-ease);
+}
+.cui-select__control:hover {
+  border-color: var(--cui-text-muted);
+}
+.cui-select__control:focus {
+  border-color: var(--cui-color-teal);
+}
+.cui-select__control:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(2, 118, 127, 0.16);
+}
+.cui-select__control--error {
+  border-color: var(--cui-color-danger);
+}
+
+.cui-select__chevron {
+  position: absolute;
+  right: 1.4rem;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-65%) rotate(45deg);
+  border-right: 2px solid var(--cui-text);
+  border-bottom: 2px solid var(--cui-text);
+  pointer-events: none;
+  transition: border-color var(--cui-duration) var(--cui-ease);
+}
+.cui-select__control:focus ~ .cui-select__chevron {
+  border-color: var(--cui-color-teal);
+}
+
+/* ---- Checkbox ---- */
+
+.cui-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  font-size: 1.4rem;
+}
+
+.cui-check--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cui-check__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.cui-check__box {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--cui-border-strong);
+  border-radius: var(--cui-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  background: var(--cui-surface);
+  transition:
+    background-color var(--cui-duration-fast) var(--cui-ease),
+    border-color var(--cui-duration-fast) var(--cui-ease);
+}
+
+.cui-check--error .cui-check__box {
+  border-color: var(--cui-color-danger);
+}
+
+.cui-check__input:checked + .cui-check__box {
+  background: var(--cui-primary);
+  border-color: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+}
+
+.cui-check__icon {
+  transform: scale(0);
+  transition: transform var(--cui-duration-fast) var(--cui-ease);
+}
+.cui-check__input:checked + .cui-check__box .cui-check__icon {
+  transform: scale(1);
+}
+
+.cui-check__input:focus-visible + .cui-check__box {
+  outline: 3px solid var(--cui-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---- Radio ---- */
+
+.cui-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  font-size: 1.4rem;
+}
+
+.cui-radio--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cui-radio__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.cui-radio__dot {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--cui-border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cui-surface);
+}
+
+.cui-radio--error .cui-radio__dot {
+  border-color: var(--cui-color-danger);
+}
+
+.cui-radio__dot::after {
+  content: '';
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--cui-primary);
+  transform: scale(0);
+  transition: transform var(--cui-duration-fast) var(--cui-ease);
+}
+
+.cui-radio__input:checked + .cui-radio__dot::after {
+  transform: scale(1);
+}
+
+.cui-radio__input:focus-visible + .cui-radio__dot {
+  outline: 3px solid var(--cui-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Forced colors: backgrounds are forced to Canvas, which would erase the
+   checked dot. Paint it in the system text colour instead. */
+@media (forced-colors: active) {
+  .cui-radio__dot {
+    border-color: CanvasText;
+  }
+  .cui-radio__dot::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
+/* ---- Radio group ---- */
+
+.cui-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.cui-radio-group__legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+
+.cui-radio-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.cui-radio-group--inline .cui-radio-group__options {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem 2.4rem;
+}
+
+/* ---- Switch: a checkbox with role="switch" ---- */
+
+.cui-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  font-size: 1.4rem;
+}
+
+.cui-switch--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cui-switch__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.cui-switch__track {
+  flex-shrink: 0;
+  width: 4rem;
+  height: 2.2rem;
+  border-radius: var(--cui-radius-pill);
+  background: var(--cui-border-control);
+  position: relative;
+  transition: background-color var(--cui-duration) var(--cui-ease);
+}
+
+.cui-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  border: 1px solid var(--cui-border-control);
+  background: var(--cui-color-white);
+  box-shadow: var(--cui-shadow-sm);
+  transition: transform var(--cui-duration) var(--cui-ease);
+}
+
+.cui-switch__input:checked + .cui-switch__track {
+  background: var(--cui-color-teal);
+}
+
+.cui-switch__message {
+  padding-inline-start: 5rem;
+}
+
+.cui-switch__input:checked + .cui-switch__track .cui-switch__thumb {
+  transform: translateX(1.8rem);
+}
+
+.cui-switch__input:focus-visible + .cui-switch__track {
+  outline: 3px solid var(--cui-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .cui-switch__track {
+    border: 1px solid CanvasText;
+  }
+  .cui-switch__thumb {
+    forced-color-adjust: none;
+    top: 1px;
+    left: 1px;
+    background: CanvasText;
+    border-color: CanvasText;
+  }
+  .cui-switch__input:checked + .cui-switch__track {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .cui-switch__input:checked + .cui-switch__track .cui-switch__thumb {
+    background: HighlightText;
+    border-color: HighlightText;
+  }
+}
+
+/* ---- Search field ---- */
+
+.cui-search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+  background: var(--cui-surface);
+  border: 1.5px solid var(--cui-border-control);
+  border-radius: var(--cui-radius-pill);
+  padding-left: var(--cui-space-4);
+  transition: border-color var(--cui-duration) var(--cui-ease);
+}
+
+.cui-search-field:focus-within {
+  border-color: var(--cui-color-teal);
+}
+
+.cui-search-field__icon {
+  flex-shrink: 0;
+  color: var(--cui-color-grey-500);
+}
+
+.cui-search-field__input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: none;
+  background: none;
+  font: inherit;
+  padding-block: 0.8rem;
+}
+.cui-search-field__input:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.cui-search-field__submit {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  margin: 0.3rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+  cursor: pointer;
+  transition: background-color var(--cui-duration) var(--cui-ease);
+}
+.cui-search-field__submit:hover {
+  background: var(--cui-primary-hover);
+}
+
+.cui-search-field--sm .cui-search-field__input {
+  padding-block: 0.6rem;
+  font-size: 1.3rem;
+}
+.cui-search-field--sm .cui-search-field__submit {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+.cui-search-field--lg .cui-search-field__input {
+  padding-block: 1.05rem;
+  font-size: 1.7rem;
+}
+.cui-search-field--lg .cui-search-field__submit {
+  width: 4.4rem;
+  height: 4.4rem;
+}
+
+
+/* ---- components/breadcrumb.css ---- */
+/* Breadcrumb: <nav class="cui-breadcrumb" aria-label="Breadcrumb"><ol>…
+   The last item is plain text with aria-current="page"; separators are
+   aria-hidden spans, not CSS content (generated text is read aloud). */
+
+.cui-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.cui-breadcrumb li {
+  display: flex;
+  align-items: center;
+}
+
+.cui-breadcrumb__sep {
+  margin: 0 0.8rem;
+  color: var(--cui-text-muted);
+}
+
+.cui-breadcrumb a {
+  color: var(--cui-text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.cui-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.cui-breadcrumb span[aria-current] {
+  color: var(--cui-text-muted);
+  font-weight: 600;
+}
+
+
+/* ---- components/pagination.css ---- */
+/* Pagination: <nav class="cui-pagination" aria-label="Pagination">.
+   Prefer real links (<a href="?page=2">) so pages work without JavaScript;
+   use <button> only for client-side filtering. Mark the current page with
+   aria-current="page". */
+
+.cui-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+}
+
+.cui-pagination__nav {
+  flex-shrink: 0;
+}
+
+.cui-pagination ul {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  /* Room for the focus outline; negative margin keeps the row in place. */
+  padding: 0.4rem;
+  margin: -0.4rem 0;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.cui-pagination__item,
+.cui-pagination__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.4rem;
+  height: 3.4rem;
+  padding: 0 0.6rem;
+  border: 1.5px solid var(--cui-border);
+  border-radius: var(--cui-radius-md);
+  background: var(--cui-surface);
+  font-weight: 600;
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: var(--cui-text);
+  cursor: pointer;
+  transition:
+    border-color var(--cui-duration-fast) var(--cui-ease),
+    background-color var(--cui-duration-fast) var(--cui-ease),
+    color var(--cui-duration-fast) var(--cui-ease);
+}
+
+.cui-pagination__item:hover,
+.cui-pagination__nav:hover:not(:disabled) {
+  border-color: var(--cui-border-strong);
+}
+
+.cui-pagination__item--active,
+.cui-pagination__item[aria-current='page'] {
+  background: var(--cui-primary);
+  border-color: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+}
+
+.cui-pagination__nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cui-pagination__ellipsis {
+  display: inline-flex;
+  min-width: 3.4rem;
+  justify-content: center;
+  color: var(--cui-text-muted);
+}
+
+
+/* ---- components/tabs.css ---- */
+/* Tabs. State is expressed by ARIA, not classes:
+   - tablist > button[role="tab"][aria-selected][aria-controls][tabindex]
+   - panels: div[role="tabpanel"][aria-labelledby][hidden]
+   The included JS wires click + arrow/Home/End keys and roving tabindex.
+   Pills look: .cui-tabs__list--pills. Fill: .cui-tabs__list--fill. */
+
+.cui-tabs__list {
+  display: flex;
+  gap: var(--cui-space-2);
+  border-bottom: 2px solid var(--cui-border);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.cui-tabs__list--fill .cui-tabs__tab {
+  flex: 1;
+}
+
+.cui-tabs__tab {
+  padding: var(--cui-space-3) var(--cui-space-4);
+  border: none;
+  background: none;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--cui-text-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  white-space: nowrap;
+  transition:
+    color var(--cui-duration) var(--cui-ease),
+    border-color var(--cui-duration) var(--cui-ease);
+}
+
+.cui-tabs__tab:hover:not(:disabled):not([aria-selected='true']) {
+  color: var(--cui-text);
+}
+
+.cui-tabs__tab[aria-selected='true'] {
+  color: var(--cui-heading);
+  border-color: var(--cui-color-teal);
+}
+
+.cui-tabs__tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cui-tabs__list--pills {
+  border-bottom: none;
+  gap: var(--cui-space-2);
+}
+.cui-tabs__list--pills .cui-tabs__tab {
+  border: none;
+  border-radius: var(--cui-radius-pill);
+  background: var(--cui-bg-muted);
+  margin-bottom: 0;
+}
+.cui-tabs__list--pills .cui-tabs__tab[aria-selected='true'] {
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+}
+
+.cui-tabs__panel {
+  padding-top: var(--cui-space-5);
+}
+.cui-tabs__panel[hidden] {
+  display: none;
+}
+
+
+/* ---- components/accordion.css ---- */
+/* Accordion (WAI-ARIA accordion pattern):
+   <div class="cui-accordion" data-cui-accordion>
+     <div class="cui-accordion-item">
+       <h3 class="cui-accordion-item__heading">
+         <button class="cui-accordion-item__trigger" aria-expanded="false"
+                 aria-controls="panel-1" data-cui-accordion-trigger>…</button>
+       </h3>
+       <div class="cui-accordion-item__panel" id="panel-1" role="region"
+            aria-labelledby="trigger-1" data-cui-accordion-panel inert>…</div>
+     </div>
+   </div>
+   The JS toggles aria-expanded, the --open class, hidden/inert and keeps
+   one panel open unless data-cui-accordion-multiple is present. */
+
+.cui-accordion {
+  border-top: 1px solid var(--cui-border);
+}
+
+.cui-accordion-item {
+  border-bottom: 1px solid var(--cui-border);
+}
+
+.cui-accordion-item__heading {
+  margin: 0;
+}
+
+.cui-accordion-item__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cui-space-3);
+  padding: var(--cui-space-4) 0;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cui-text);
+  cursor: pointer;
+}
+
+.cui-accordion-item__icon {
+  flex-shrink: 0;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  position: relative;
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+  box-shadow: var(--cui-shadow-sm);
+  transition:
+    background-color var(--cui-duration) var(--cui-ease),
+    color var(--cui-duration) var(--cui-ease);
+}
+.cui-accordion-item__icon::before,
+.cui-accordion-item__icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.cui-accordion-item__icon::before {
+  width: 1.4rem;
+  height: 2px;
+}
+.cui-accordion-item__icon::after {
+  width: 2px;
+  height: 1.4rem;
+  transition: transform var(--cui-duration) var(--cui-ease);
+}
+.cui-accordion-item__trigger[aria-expanded='true'] .cui-accordion-item__icon {
+  background: var(--cui-accent);
+  color: var(--cui-accent-contrast);
+}
+.cui-accordion-item__trigger[aria-expanded='true'] .cui-accordion-item__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+.cui-accordion-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--cui-duration) var(--cui-ease);
+}
+.cui-accordion-item__panel--open {
+  grid-template-rows: 1fr;
+}
+
+.cui-accordion-item__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+  color: var(--cui-text-muted);
+  font-size: 1.4rem;
+  line-height: 1.6;
+  transition: padding-bottom var(--cui-duration) var(--cui-ease);
+}
+.cui-accordion-item__panel--open .cui-accordion-item__panel-inner {
+  padding-bottom: var(--cui-space-4);
+}
+
+
+/* ---- components/dropdown.css ---- */
+/* Dropdown (disclosure pattern, not role="menu": the panel may hold any
+   links/buttons, so it is a labelled region of content):
+   <div class="cui-dropdown" data-cui-dropdown>
+     <button class="cui-dropdown__trigger" aria-expanded="false"
+             aria-controls="menu-1">Actions</button>
+     <div class="cui-dropdown__menu" id="menu-1" hidden>…</div>
+   </div>
+   The included JS toggles hidden/aria-expanded, closes on Escape (returning
+   focus), on outside click and on choosing an item. */
+
+.cui-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.cui-dropdown__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  background: none;
+  border: 1.5px solid var(--cui-border);
+  border-radius: var(--cui-radius-md);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--cui-duration) var(--cui-ease),
+    border-color var(--cui-duration) var(--cui-ease);
+}
+.cui-dropdown__trigger:hover {
+  background: var(--cui-bg-subtle);
+  border-color: var(--cui-border-strong);
+}
+.cui-dropdown__trigger--plain {
+  border-color: transparent;
+}
+
+.cui-dropdown__chevron {
+  transition: transform var(--cui-duration) var(--cui-ease);
+}
+.cui-dropdown__trigger[aria-expanded='true'] .cui-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+/* Panel surface: override --cui-dropdown-bg / -text / -hover-bg for a
+   custom skin. Defaults follow the elevation tokens. */
+.cui-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  min-width: 200px;
+  background: var(--cui-dropdown-bg, var(--cui-surface-raised));
+  color: var(--cui-dropdown-text, var(--cui-text));
+  border: 1px solid var(--cui-border);
+  border-radius: var(--cui-radius-md);
+  box-shadow: var(--cui-shadow-md);
+  padding: var(--cui-space-2);
+  z-index: var(--cui-z-dropdown);
+}
+
+.cui-dropdown__menu[hidden] {
+  display: none;
+}
+
+.cui-dropdown__menu--start {
+  left: 0;
+}
+.cui-dropdown__menu--end {
+  right: 0;
+}
+
+.cui-dropdown__menu a,
+.cui-dropdown__menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-radius: var(--cui-radius-sm);
+  border: none;
+  background: none;
+  font-size: 1.4rem;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cui-dropdown__menu a:hover,
+.cui-dropdown__menu button:hover {
+  background: var(--cui-dropdown-hover-bg, var(--cui-bg-subtle));
+}
+
+.cui-dropdown__menu a[aria-current='page'] {
+  color: var(--cui-link);
+}
+
+.cui-dropdown__group-label {
+  display: block;
+  padding: var(--cui-space-2) 1rem var(--cui-space-1);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cui-text-muted);
+}
+
+
+/* ---- components/modal.css ---- */
+/* ==========================================================================
+   Modal on native <dialog>. call CivicUI.openModal('id') (or dialog.showModal())
+   so the dialog gets the top layer, an inert background, native Escape and
+   native focus restoration. Never open it with only the `open` attribute.
+   ========================================================================== */
+
+.cui-modal {
+  width: calc(100% - 2 * var(--cui-space-4));
+  max-width: 620px;
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cui-radius-lg);
+  background: var(--cui-surface-raised);
+  color: var(--cui-text);
+  box-shadow: var(--cui-shadow-lg);
+  overflow: hidden;
+}
+
+.cui-modal[open] {
+  display: flex;
+  flex-direction: column;
+  animation: cui-modal-in var(--cui-duration) var(--cui-ease);
+}
+
+.cui-modal::backdrop {
+  background: rgba(0, 29, 53, 0.55);
+  animation: cui-backdrop-in var(--cui-duration) var(--cui-ease);
+}
+
+/* The page behind a modal dialog must not scroll. */
+body:has(dialog.cui-modal[open]) {
+  overflow: hidden;
+}
+
+.cui-modal--sm {
+  max-width: 420px;
+}
+.cui-modal--md {
+  max-width: 620px;
+}
+.cui-modal--lg {
+  max-width: 900px;
+}
+
+.cui-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cui-space-3);
+  padding: var(--cui-space-4) var(--cui-space-5);
+  border-bottom: 1px solid var(--cui-border);
+  flex-shrink: 0;
+}
+
+.cui-modal__title {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.cui-modal__body {
+  padding: var(--cui-space-5);
+  overflow-y: auto;
+}
+
+.cui-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--cui-space-3);
+  padding: var(--cui-space-4) var(--cui-space-5);
+  border-top: 1px solid var(--cui-border);
+  flex-shrink: 0;
+}
+.cui-modal__footer--start {
+  justify-content: flex-start;
+}
+.cui-modal__footer--center {
+  justify-content: center;
+}
+.cui-modal__footer--stretch > * {
+  flex: 1 1 0;
+}
+
+/* ---- Side drawer ----
+   <dialog class="cui-modal cui-modal--end">. Opens from the right and takes
+   the full viewport height; use --start for the left side. */
+
+.cui-modal--start,
+.cui-modal--end {
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(360px, 88vw);
+  margin-block: 0;
+  border-radius: 0;
+}
+
+.cui-modal--start {
+  margin-inline: 0 auto;
+}
+.cui-modal--end {
+  margin-inline: auto 0;
+}
+
+.cui-modal--start[open] {
+  animation-name: cui-drawer-in-left;
+}
+.cui-modal--end[open] {
+  animation-name: cui-drawer-in-right;
+}
+
+.cui-modal--start .cui-modal__body,
+.cui-modal--end .cui-modal__body {
+  padding: var(--cui-space-4);
+}
+
+@keyframes cui-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@keyframes cui-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cui-drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes cui-drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+
+/* ---- components/tooltip.css ---- */
+/* Tooltip. The hint stays in the DOM (opacity, not display) so
+   aria-describedby keeps working; it appears on hover and keyboard focus.
+   Escape hides it via data-cui-tooltip-dismissed (wired by the included JS).
+   <span class="cui-tooltip-wrap" data-cui-tooltip>
+     <button aria-describedby="tip-1">…</button>
+     <span class="cui-tooltip cui-tooltip--top" id="tip-1" role="tooltip">…</span>
+   </span> */
+
+.cui-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.cui-tooltip {
+  position: absolute;
+  z-index: var(--cui-z-tooltip);
+  padding: 0.6rem 1rem;
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: var(--cui-radius-sm);
+  white-space: normal;
+  width: max-content;
+  max-width: min(28rem, calc(100vw - 2rem));
+  overflow-wrap: break-word;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--cui-duration-fast) var(--cui-ease);
+}
+
+/* Keep the hint open while the pointer travels from trigger to tooltip. */
+.cui-tooltip::before {
+  content: '';
+  position: absolute;
+}
+
+.cui-tooltip-wrap:hover .cui-tooltip,
+.cui-tooltip-wrap:focus-within .cui-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Escape hides a visible hint without moving focus (WCAG 1.4.13). */
+.cui-tooltip-wrap[data-cui-tooltip-dismissed] .cui-tooltip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cui-tooltip--top {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.cui-tooltip--top::before {
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+.cui-tooltip--bottom {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.cui-tooltip--bottom::before {
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+.cui-tooltip--left {
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.cui-tooltip--left::before {
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+}
+.cui-tooltip--right {
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.cui-tooltip--right::before {
+  right: 100%;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+}
+

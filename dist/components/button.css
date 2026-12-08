@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Buttons, button groups, close button.
+   Markup: <button class="cui-btn cui-btn--primary cui-btn--md">Label</button>
+   A link-styled action uses <a class="cui-btn …" href="…"> instead.
+   ========================================================================== */
+
+.cui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cui-space-2);
+  font-family: var(--cui-font-sans);
+  font-weight: var(--cui-btn-font-weight);
+  letter-spacing: -0.005em;
+  border-radius: var(--cui-btn-radius);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color var(--cui-duration) var(--cui-ease),
+    color var(--cui-duration) var(--cui-ease),
+    border-color var(--cui-duration) var(--cui-ease),
+    transform var(--cui-duration-fast) var(--cui-ease);
+  white-space: nowrap;
+}
+
+.cui-btn:active:not(:disabled, [aria-disabled='true']) {
+  transform: scale(0.97);
+}
+
+.cui-btn:disabled,
+.cui-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Sizes */
+.cui-btn--sm {
+  padding: 0.9rem 1.6rem;
+  font-size: 1.3rem;
+}
+.cui-btn--md {
+  padding: 1.3rem 2.6rem;
+  font-size: 1.5rem;
+}
+.cui-btn--lg {
+  padding: 1.6rem 3.2rem;
+  font-size: 1.7rem;
+}
+.cui-btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* The label is its own flex row, so slotted icons/spinners centre cleanly. */
+.cui-btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cui-space-2);
+}
+
+.cui-btn__icon {
+  flex: none;
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+  object-fit: contain;
+}
+
+/* Icon-only: square, as tall as a text button of the same size. The label
+   stays in the DOM visually hidden (keep an aria-label or visible text). */
+.cui-btn--icon-only {
+  box-sizing: content-box;
+  padding-inline: 0;
+}
+.cui-btn--icon-only.cui-btn--sm {
+  width: calc(var(--cui-lh-base) * 1em + 1.8rem); /* fallback before `lh` support */
+  width: calc(1lh + 1.8rem);
+}
+.cui-btn--icon-only.cui-btn--md {
+  width: calc(var(--cui-lh-base) * 1em + 2.6rem);
+  width: calc(1lh + 2.6rem);
+}
+.cui-btn--icon-only.cui-btn--lg {
+  width: calc(var(--cui-lh-base) * 1em + 3.2rem);
+  width: calc(1lh + 3.2rem);
+}
+.cui-btn--icon-only::before {
+  content: '\200b';
+  width: 0;
+  margin-right: calc(-1 * var(--cui-space-2));
+}
+
+/* Variants */
+.cui-btn--primary {
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+}
+.cui-btn--primary:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--cui-primary-hover);
+}
+
+.cui-btn--accent {
+  background: var(--cui-accent);
+  color: var(--cui-accent-contrast);
+}
+.cui-btn--accent:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--cui-accent-hover);
+}
+
+.cui-btn--quaternary {
+  background: var(--cui-color-violet);
+  color: var(--cui-color-white);
+}
+.cui-btn--quaternary:hover:not(:disabled, [aria-disabled='true']) {
+  filter: brightness(0.92);
+}
+
+.cui-btn--outline {
+  background: transparent;
+  border-color: var(--cui-primary);
+  color: var(--cui-primary);
+}
+.cui-btn--outline:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+}
+
+.cui-btn--ghost {
+  background: transparent;
+  color: var(--cui-text);
+  border-color: var(--cui-color-line-strong);
+}
+.cui-btn--ghost:hover:not(:disabled, [aria-disabled='true']) {
+  background: var(--cui-bg-muted);
+  border-color: var(--cui-border-strong);
+}
+
+.cui-btn--link {
+  background: transparent;
+  color: var(--cui-link);
+  padding-inline: 0;
+  border-radius: 0;
+}
+.cui-btn--link:hover:not(:disabled, [aria-disabled='true']) {
+  color: var(--cui-link-hover);
+  text-decoration: underline;
+}
+
+.cui-btn--danger {
+  background: var(--cui-color-danger);
+  color: var(--cui-color-white);
+}
+.cui-btn--danger:hover:not(:disabled, [aria-disabled='true']) {
+  filter: brightness(0.9);
+}
+
+/* On a dark band, ink-coloured outline/ghost/link variants switch to the
+   band's light text instead of vanishing. */
+[data-cui-theme='dark'] .cui-btn--outline,
+.cui-section--dark .cui-btn--outline {
+  border-color: var(--cui-heading);
+  color: var(--cui-heading);
+}
+[data-cui-theme='dark'] .cui-btn--outline:hover:not(:disabled),
+.cui-section--dark .cui-btn--outline:hover:not(:disabled) {
+  background: var(--cui-heading);
+  color: var(--cui-primary);
+}
+[data-cui-theme='dark'] .cui-btn--ghost,
+.cui-section--dark .cui-btn--ghost {
+  color: var(--cui-heading);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+[data-cui-theme='dark'] .cui-btn--ghost:hover:not(:disabled),
+.cui-section--dark .cui-btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--cui-heading);
+}
+[data-cui-theme='dark'] .cui-btn--link,
+.cui-section--dark .cui-btn--link {
+  color: var(--cui-link);
+}
+
+/* Busy state: the spinner replaces the icon so the label does not jump. */
+.cui-btn__spinner {
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: cui-btn-spin 0.7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cui-btn__spinner {
+    animation-duration: 1.4s;
+  }
+}
+@keyframes cui-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Button group: one visually joined control ---- */
+
+.cui-btn-group {
+  display: inline-flex;
+}
+
+.cui-btn-group--vertical {
+  flex-direction: column;
+}
+
+.cui-btn-group .cui-btn {
+  border-radius: 0;
+}
+
+.cui-btn-group:not(.cui-btn-group--vertical) .cui-btn:not(:last-child) {
+  border-right: 1.5px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.cui-btn-group--vertical .cui-btn:not(:last-child) {
+  border-bottom: 1.5px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.cui-btn-group:not(.cui-btn-group--vertical) .cui-btn:first-child {
+  border-top-left-radius: var(--cui-radius-md);
+  border-bottom-left-radius: var(--cui-radius-md);
+}
+.cui-btn-group:not(.cui-btn-group--vertical) .cui-btn:last-child {
+  border-top-right-radius: var(--cui-radius-md);
+  border-bottom-right-radius: var(--cui-radius-md);
+}
+
+.cui-btn-group--vertical .cui-btn:first-child {
+  border-top-left-radius: var(--cui-radius-md);
+  border-top-right-radius: var(--cui-radius-md);
+}
+.cui-btn-group--vertical .cui-btn:last-child {
+  border-bottom-left-radius: var(--cui-radius-md);
+  border-bottom-right-radius: var(--cui-radius-md);
+}
+
+/* ---- Close button (Alert, Modal, Toast) ---- */
+
+.cui-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--cui-radius-md);
+  background: transparent;
+  color: var(--cui-text);
+  cursor: pointer;
+  opacity: 0.65;
+  transition:
+    opacity var(--cui-duration) var(--cui-ease),
+    background-color var(--cui-duration) var(--cui-ease);
+}
+
+.cui-close:hover {
+  opacity: 1;
+  background: var(--cui-bg-muted);
+}
+
+.cui-close--dark {
+  color: var(--cui-color-white);
+}
+.cui-close--dark:hover {
+  background: rgba(255, 255, 255, 0.15);
+}

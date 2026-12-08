@@ -1,0 +1,84 @@
+{
+  "name": "civic-ui-components",
+  "version": "1.0.0",
+  "description": "Framework-agnostic, accessible components from Civic UI: design tokens, plain CSS and small HTML/vanilla-JS patterns for React, Svelte, Vue, Astro or plain HTML. No runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Felix L <fjl@posteo.de>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0brick/civic-ui-components.git"
+  },
+  "homepage": "https://github.com/0brick/civic-ui-components#readme",
+  "bugs": "https://github.com/0brick/civic-ui-components/issues",
+  "keywords": [
+    "civic-ui",
+    "component-library",
+    "design-system",
+    "ui-kit",
+    "css",
+    "framework-agnostic",
+    "react",
+    "svelte",
+    "vue",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "bitv",
+    "gdpr",
+    "government"
+  ],
+  "main": "./dist/civic-ui.js",
+  "module": "./dist/civic-ui.js",
+  "types": "./dist/civic-ui.d.ts",
+  "style": "./dist/civic-ui.css",
+  "unpkg": "./dist/civic-ui.global.js",
+  "jsdelivr": "./dist/civic-ui.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/civic-ui.d.ts",
+      "default": "./dist/civic-ui.js"
+    },
+    "./style.css": "./dist/civic-ui.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./base.css": "./dist/base.css",
+    "./utilities.css": "./dist/utilities.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./components/*": "./dist/components/*",
+    "./js": {
+      "types": "./dist/civic-ui.d.ts",
+      "default": "./dist/civic-ui.js"
+    },
+    "./global": "./dist/civic-ui.global.js",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "docs",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "PUBLISHING.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build",
+    "test:a11y": "node scripts/a11y-check.mjs",
+    "check": "npm run build && npm run test:a11y"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.58.0"
+  }
+}

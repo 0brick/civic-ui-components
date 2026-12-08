@@ -1,0 +1,105 @@
+/* Dropdown (disclosure pattern, not role="menu": the panel may hold any
+   links/buttons, so it is a labelled region of content):
+   <div class="cui-dropdown" data-cui-dropdown>
+     <button class="cui-dropdown__trigger" aria-expanded="false"
+             aria-controls="menu-1">Actions</button>
+     <div class="cui-dropdown__menu" id="menu-1" hidden>…</div>
+   </div>
+   The included JS toggles hidden/aria-expanded, closes on Escape (returning
+   focus), on outside click and on choosing an item. */
+
+.cui-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.cui-dropdown__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.2rem;
+  background: none;
+  border: 1.5px solid var(--cui-border);
+  border-radius: var(--cui-radius-md);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--cui-duration) var(--cui-ease),
+    border-color var(--cui-duration) var(--cui-ease);
+}
+.cui-dropdown__trigger:hover {
+  background: var(--cui-bg-subtle);
+  border-color: var(--cui-border-strong);
+}
+.cui-dropdown__trigger--plain {
+  border-color: transparent;
+}
+
+.cui-dropdown__chevron {
+  transition: transform var(--cui-duration) var(--cui-ease);
+}
+.cui-dropdown__trigger[aria-expanded='true'] .cui-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+/* Panel surface: override --cui-dropdown-bg / -text / -hover-bg for a
+   custom skin. Defaults follow the elevation tokens. */
+.cui-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  min-width: 200px;
+  background: var(--cui-dropdown-bg, var(--cui-surface-raised));
+  color: var(--cui-dropdown-text, var(--cui-text));
+  border: 1px solid var(--cui-border);
+  border-radius: var(--cui-radius-md);
+  box-shadow: var(--cui-shadow-md);
+  padding: var(--cui-space-2);
+  z-index: var(--cui-z-dropdown);
+}
+
+.cui-dropdown__menu[hidden] {
+  display: none;
+}
+
+.cui-dropdown__menu--start {
+  left: 0;
+}
+.cui-dropdown__menu--end {
+  right: 0;
+}
+
+.cui-dropdown__menu a,
+.cui-dropdown__menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-radius: var(--cui-radius-sm);
+  border: none;
+  background: none;
+  font-size: 1.4rem;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cui-dropdown__menu a:hover,
+.cui-dropdown__menu button:hover {
+  background: var(--cui-dropdown-hover-bg, var(--cui-bg-subtle));
+}
+
+.cui-dropdown__menu a[aria-current='page'] {
+  color: var(--cui-link);
+}
+
+.cui-dropdown__group-label {
+  display: block;
+  padding: var(--cui-space-2) 1rem var(--cui-space-1);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cui-text-muted);
+}

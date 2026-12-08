@@ -1,0 +1,37 @@
+/* Breadcrumb: <nav class="cui-breadcrumb" aria-label="Breadcrumb"><ol>…
+   The last item is plain text with aria-current="page"; separators are
+   aria-hidden spans, not CSS content (generated text is read aloud). */
+
+.cui-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.cui-breadcrumb li {
+  display: flex;
+  align-items: center;
+}
+
+.cui-breadcrumb__sep {
+  margin: 0 0.8rem;
+  color: var(--cui-text-muted);
+}
+
+.cui-breadcrumb a {
+  color: var(--cui-text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.cui-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.cui-breadcrumb span[aria-current] {
+  color: var(--cui-text-muted);
+  font-weight: 600;
+}

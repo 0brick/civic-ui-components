@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Civic UI — design tokens
+   Every color, radius, space and font is a custom property. Override a subset
+   on :root (or on a subtree) to reskin the whole kit without editing a rule.
+   ========================================================================== */
+
+:root {
+  /* Brand colors */
+  --cui-color-navy: #001d35;
+  --cui-color-navy-700: #102d49;
+  --cui-color-teal: #02767f;
+  --cui-color-purple: #3b2781;
+  --cui-color-violet: #6e57ce;
+  --cui-color-sky: #80cdeb;
+  --cui-color-yellow: #ffed3e;
+  --cui-color-yellow-ring: #fae83d;
+
+  --cui-color-white: #ffffff;
+  --cui-color-grey-50: #f6f6f8;
+  --cui-color-grey-100: #eeeeee;
+  --cui-color-grey-300: #cccccc;
+  --cui-color-grey-500: #7f7f7f;
+  --cui-color-grey-700: #4b5259;
+
+  --cui-color-success: #0e7a3f;
+  --cui-color-warning: #a15c00;
+  --cui-color-danger: #b3261e;
+  --cui-color-info: var(--cui-color-teal);
+
+  /* Soft status surfaces */
+  --cui-success-bg: #e7f5ec;
+  --cui-success-text: #0e4326;
+  --cui-warning-bg: #fdf1dc;
+  --cui-warning-text: #5c3600;
+  --cui-danger-bg: #fbe9e8;
+  --cui-danger-text: #6b1512;
+  --cui-info-bg: #e6f4f5;
+  --cui-info-text: #023a3f;
+
+  /* Ink-tinted lines: borders read as part of the same warm system */
+  --cui-color-line: rgba(0, 29, 53, 0.14);
+  --cui-color-line-strong: rgba(0, 29, 53, 0.26);
+  /* Control outlines need 3:1 against the page (WCAG 1.4.11) */
+  --cui-border-control: #758592;
+
+  /* Semantic aliases: what components consume */
+  --cui-text: var(--cui-color-navy);
+  --cui-text-muted: #4c5c6c;
+  --cui-text-on-dark: var(--cui-color-white);
+  --cui-text-secondary: var(--cui-color-teal);
+  --cui-text-danger: var(--cui-color-danger);
+  --cui-text-success: var(--cui-color-success);
+  --cui-text-warning: var(--cui-color-warning);
+  --cui-heading: var(--cui-color-navy);
+  --cui-bg: var(--cui-color-white);
+  --cui-bg-subtle: var(--cui-color-grey-50);
+  --cui-bg-muted: var(--cui-color-grey-100);
+  --cui-border: var(--cui-color-line);
+  --cui-border-strong: var(--cui-color-navy);
+
+  /* Surfaces, split by elevation so a dark mode can tell them apart */
+  --cui-surface: var(--cui-color-white);
+  --cui-surface-raised: var(--cui-color-white);
+  --cui-surface-glass: rgba(255, 255, 255, 0.94);
+  --cui-on-surface: var(--cui-text);
+
+  --cui-primary: var(--cui-color-navy);
+  --cui-primary-contrast: var(--cui-color-white);
+  --cui-primary-hover: var(--cui-color-navy-700);
+  --cui-accent: var(--cui-color-yellow);
+  --cui-accent-contrast: var(--cui-color-navy);
+  --cui-accent-on-primary: var(--cui-color-yellow);
+  --cui-accent-hover: #f5df1f;
+  --cui-link: var(--cui-color-teal);
+  --cui-link-hover: var(--cui-color-purple);
+  --cui-focus-ring: var(--cui-color-teal);
+
+  /* Typography. IBM Plex is the intended face, but no webfont files are
+     bundled. Use `civic-ui-components/fonts.css` or self-host the fonts;
+     until then the stack falls back to system faces (see docs/theming.md).
+     The "Variable" entry covers @fontsource-variable/ibm-plex-sans. */
+  --cui-font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --cui-font-serif: 'Source Serif 4', Cambria, Georgia, 'Droid Serif', serif;
+  --cui-font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --cui-font-heading: var(--cui-font-sans);
+  --cui-heading-weight: 700;
+  --cui-heading-letter-spacing: -0.02em;
+  --cui-heading-line-height: 1.15;
+  --cui-heading-display-weight: 700;
+
+  --cui-fz-base: 1.6rem;
+  --cui-lh-base: 1.6;
+  --cui-fz-sm: 1.4rem;
+  --cui-fz-lead: 1.7rem;
+  --cui-fz-h1: clamp(3.4rem, 4.6vw + 1rem, 6rem);
+  --cui-fz-h2: clamp(2.6rem, 2.4vw + 1rem, 3.6rem);
+  --cui-fz-h3: clamp(2.1rem, 1.2vw + 1rem, 2.6rem);
+  --cui-fz-h4: 1.9rem;
+  --cui-lh-display: 1.05;
+
+  /* Spacing */
+  --cui-space-1: 0.4rem;
+  --cui-space-2: 0.8rem;
+  --cui-space-3: 1.2rem;
+  --cui-space-4: 1.6rem;
+  --cui-space-5: 2.4rem;
+  --cui-space-6: 3.2rem;
+  --cui-space-7: 4.8rem;
+  --cui-space-8: 6.4rem;
+  --cui-gutter: calc(2.4 * var(--cui-fz-base));
+  --cui-container-max: 1248px;
+
+  /* Shape and elevation */
+  --cui-radius-sm: 4px;
+  --cui-radius-md: 7px;
+  --cui-radius-lg: 10px;
+  --cui-radius-pill: 999px;
+  --cui-btn-radius: var(--cui-radius-md);
+  --cui-btn-font-weight: 600;
+  --cui-shadow-sm: 0 1px 3px rgba(7, 22, 38, 0.08);
+  --cui-shadow-md: 0 8px 24px rgba(7, 22, 38, 0.1);
+  --cui-shadow-lg: 0 20px 48px rgba(7, 22, 38, 0.14);
+  --cui-shadow-float: 0 12px 28px rgba(7, 22, 38, 0.16);
+  --cui-media-filter: contrast(1.05) brightness(0.96) saturate(1.04);
+
+  /* Motion */
+  --cui-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --cui-duration-fast: 120ms;
+  --cui-duration: 200ms;
+  --cui-duration-slow: 320ms;
+
+  /* Layering (native <dialog> and popovers sit above all of it) */
+  --cui-z-dropdown: 1000;
+  --cui-z-sticky: 1010;
+  --cui-z-offcanvas: 1040;
+  --cui-z-modal: 1050;
+  --cui-z-popover: 1060;
+  --cui-z-tooltip: 1070;
+  --cui-z-toast: 1080;
+}
+
+/* Dark band: for components placed on the navy hero/footer bands.
+   Apply data-cui-theme="dark" or .cui-section--dark. */
+[data-cui-theme='dark'],
+.cui-section--dark {
+  --cui-text: #dbdfe3;
+  --cui-text-muted: #a8b2ba;
+  --cui-text-secondary: #03b3c0;
+  --cui-text-danger: #e9827c;
+  --cui-text-success: #15b55e;
+  --cui-text-warning: #ed8800;
+  --cui-heading: #ffffff;
+  --cui-bg: #001d35;
+  --cui-bg-subtle: #1f384d;
+  --cui-bg-muted: #1a3449;
+  --cui-border: rgba(255, 255, 255, 0.24);
+  --cui-border-strong: #b3bbc2;
+  --cui-border-control: #8c99a4;
+  --cui-surface: #0d283f;
+  --cui-surface-raised: #173147;
+  --cui-surface-glass: rgba(0, 29, 53, 0.9);
+  --cui-on-surface: #dbdfe3;
+  --cui-primary: #dee6ed;
+  --cui-primary-contrast: #001d35;
+  --cui-primary-hover: #ffffff;
+  --cui-link: #80cdeb;
+  --cui-link-hover: #b3e1f3;
+  --cui-focus-ring: #80cdeb;
+}
+
+/* Page-wide dark mode. data-cui-mode="dark" forces it, "auto" follows the
+   operating system, "light" or no attribute keeps the light design. */
+[data-cui-mode='auto'] {
+  color-scheme: light dark;
+}
+
+[data-cui-mode='dark'] {
+  color-scheme: dark;
+  --cui-color-grey-50: #182128;
+  --cui-color-grey-100: #272f36;
+  --cui-color-grey-300: #555b61;
+  --cui-color-grey-500: #929699;
+  --cui-color-grey-700: #ced0d2;
+  --cui-color-line: rgba(255, 255, 255, 0.14);
+  --cui-color-line-strong: rgba(255, 255, 255, 0.28);
+  --cui-success-bg: #0c2121;
+  --cui-success-text: #129f52;
+  --cui-warning-bg: #1e1e1a;
+  --cui-warning-text: #ca7300;
+  --cui-danger-bg: #20171d;
+  --cui-danger-text: #e1544c;
+  --cui-info-bg: #0b2129;
+  --cui-info-text: #0397a2;
+  --cui-text: #e7e8e8;
+  --cui-text-muted: #acafb2;
+  --cui-text-secondary: #03a0ac;
+  --cui-text-danger: #e56962;
+  --cui-text-success: #13a857;
+  --cui-text-warning: #d47900;
+  --cui-heading: #ffffff;
+  --cui-bg: #0c151d;
+  --cui-bg-subtle: #161e26;
+  --cui-bg-muted: #242c34;
+  --cui-border: rgba(255, 255, 255, 0.14);
+  --cui-border-strong: #b6b9bb;
+  --cui-border-control: #797e83;
+  --cui-surface: #182128;
+  --cui-surface-raised: #222a31;
+  --cui-surface-glass: rgba(12, 21, 29, 0.9);
+  --cui-on-surface: #e7e8e8;
+  --cui-primary: #dee6ed;
+  --cui-primary-contrast: #0c151d;
+  --cui-primary-hover: #ffffff;
+  --cui-link: #80cdeb;
+  --cui-link-hover: #b3e1f3;
+  --cui-focus-ring: #80cdeb;
+  --cui-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --cui-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --cui-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.5);
+  --cui-shadow-float: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-cui-mode='auto'] {
+    color-scheme: dark;
+    --cui-color-grey-50: #182128;
+    --cui-color-grey-100: #272f36;
+    --cui-color-grey-300: #555b61;
+    --cui-color-grey-500: #929699;
+    --cui-color-grey-700: #ced0d2;
+    --cui-color-line: rgba(255, 255, 255, 0.14);
+    --cui-color-line-strong: rgba(255, 255, 255, 0.28);
+    --cui-success-bg: #0c2121;
+    --cui-success-text: #129f52;
+    --cui-warning-bg: #1e1e1a;
+    --cui-warning-text: #ca7300;
+    --cui-danger-bg: #20171d;
+    --cui-danger-text: #e1544c;
+    --cui-info-bg: #0b2129;
+    --cui-info-text: #0397a2;
+    --cui-text: #e7e8e8;
+    --cui-text-muted: #acafb2;
+    --cui-text-secondary: #03a0ac;
+    --cui-text-danger: #e56962;
+    --cui-text-success: #13a857;
+    --cui-text-warning: #d47900;
+    --cui-heading: #ffffff;
+    --cui-bg: #0c151d;
+    --cui-bg-subtle: #161e26;
+    --cui-bg-muted: #242c34;
+    --cui-border: rgba(255, 255, 255, 0.14);
+    --cui-border-strong: #b6b9bb;
+    --cui-border-control: #797e83;
+    --cui-surface: #182128;
+    --cui-surface-raised: #222a31;
+    --cui-surface-glass: rgba(12, 21, 29, 0.9);
+    --cui-on-surface: #e7e8e8;
+    --cui-primary: #dee6ed;
+    --cui-primary-contrast: #0c151d;
+    --cui-primary-hover: #ffffff;
+    --cui-link: #80cdeb;
+    --cui-link-hover: #b3e1f3;
+    --cui-focus-ring: #80cdeb;
+    --cui-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --cui-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --cui-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.5);
+    --cui-shadow-float: 0 12px 28px rgba(0, 0, 0, 0.5);
+  }
+}

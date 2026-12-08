@@ -1,0 +1,19 @@
+/* Optional IBM Plex font kit.
+ *
+ * The core stylesheet never loads webfonts. Import this file only when you
+ * want IBM Plex Sans/Mono to be guaranteed, instead of relying on a locally
+ * installed font:
+ *
+ *   npm install @fontsource-variable/ibm-plex-sans @fontsource/ibm-plex-mono
+ *   import 'civic-ui-components/fonts.css'
+ *
+ * The @imports below are package specifiers, so they are resolved by your
+ * bundler (Vite, webpack, Astro, SvelteKit, …), not by the browser. For plain
+ * HTML, self-host the woff2 files as described in docs/theming.md.
+ *
+ * Fontsource ships all scripts; unicode-range means the browser fetches only
+ * the Latin subset (~46 kB Sans + ~30 kB Mono for the two weights).
+ */
+@import '@fontsource-variable/ibm-plex-sans/wght.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';

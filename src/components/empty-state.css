@@ -1,0 +1,56 @@
+/* Empty state: zero-data placeholder for a table, search or dashboard.
+   Use size="page" styling via .cui-empty-state--page for a whole-page 404. */
+
+.cui-empty-state__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--cui-text-muted);
+}
+.cui-empty-state--panel .cui-empty-state__inner {
+  padding: var(--cui-space-7) var(--cui-space-4);
+}
+
+.cui-empty-state__icon {
+  display: inline-flex;
+  color: var(--cui-color-grey-500);
+  margin-bottom: var(--cui-space-4);
+}
+
+.cui-empty-state__title {
+  margin: 0 0 var(--cui-space-2);
+  font-size: 1.8rem;
+  color: var(--cui-heading);
+}
+
+.cui-empty-state__text {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 1.4rem;
+}
+
+.cui-empty-state__actions {
+  margin-top: var(--cui-space-5);
+  display: flex;
+  gap: var(--cui-space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* page: a whole page's content (404, "no events") */
+.cui-empty-state--page .cui-empty-state__icon svg {
+  width: 72px;
+  height: 72px;
+}
+.cui-empty-state--page .cui-empty-state__title {
+  font-size: clamp(2.8rem, 2vw + 2rem, 4rem);
+  margin-bottom: var(--cui-space-3);
+}
+.cui-empty-state--page .cui-empty-state__text {
+  max-width: 52ch;
+  font-size: 1.7rem;
+}
+.cui-empty-state--page .cui-empty-state__actions {
+  margin-top: var(--cui-space-6);
+}

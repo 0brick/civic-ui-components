@@ -1,0 +1,115 @@
+/* Avatar: image with an initials fallback and an optional presence dot.
+   Decorative use: alt="" (or aria-hidden) when the name is already visible
+   next to it. */
+
+.cui-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+  background: var(--cui-color-navy-700);
+  color: var(--cui-color-white);
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.cui-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.cui-avatar--circle {
+  border-radius: 50%;
+}
+.cui-avatar--square {
+  border-radius: var(--cui-radius-md);
+}
+
+.cui-avatar--sm {
+  width: 2.8rem;
+  height: 2.8rem;
+  font-size: 1.1rem;
+}
+.cui-avatar--md {
+  width: 3.8rem;
+  height: 3.8rem;
+  font-size: 1.4rem;
+}
+.cui-avatar--lg {
+  width: 5.2rem;
+  height: 5.2rem;
+  font-size: 1.8rem;
+}
+.cui-avatar--xl {
+  width: 7.2rem;
+  height: 7.2rem;
+  font-size: 2.4rem;
+}
+
+.cui-avatar__status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 30%;
+  height: 30%;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--cui-bg);
+  overflow: hidden;
+}
+.cui-avatar__status--neutral {
+  background: var(--cui-color-grey-500);
+}
+.cui-avatar__status--online,
+.cui-avatar__status--success {
+  background: var(--cui-color-success);
+}
+.cui-avatar__status--offline {
+  background: var(--cui-color-grey-500);
+}
+.cui-avatar__status--busy,
+.cui-avatar__status--danger {
+  background: var(--cui-color-danger);
+}
+.cui-avatar__status--away,
+.cui-avatar__status--warning {
+  background: var(--cui-color-warning);
+}
+
+/* Shapes, so the status does not rest on colour alone (WCAG 1.4.1). */
+.cui-avatar__status--offline {
+  background: var(--cui-bg);
+  box-shadow: inset 0 0 0 2px var(--cui-color-grey-500);
+}
+.cui-avatar__status--busy::after,
+.cui-avatar__status--danger::after,
+.cui-avatar__status--away::after,
+.cui-avatar__status--warning::after {
+  content: '';
+  position: absolute;
+}
+.cui-avatar__status--busy::after,
+.cui-avatar__status--danger::after {
+  left: 20%;
+  right: 20%;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 1px;
+  background: var(--cui-text-on-dark);
+}
+.cui-avatar__status--away::after,
+.cui-avatar__status--warning::after {
+  top: -10%;
+  left: -10%;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: var(--cui-bg);
+}

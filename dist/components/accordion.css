@@ -1,0 +1,103 @@
+/* Accordion (WAI-ARIA accordion pattern):
+   <div class="cui-accordion" data-cui-accordion>
+     <div class="cui-accordion-item">
+       <h3 class="cui-accordion-item__heading">
+         <button class="cui-accordion-item__trigger" aria-expanded="false"
+                 aria-controls="panel-1" data-cui-accordion-trigger>…</button>
+       </h3>
+       <div class="cui-accordion-item__panel" id="panel-1" role="region"
+            aria-labelledby="trigger-1" data-cui-accordion-panel inert>…</div>
+     </div>
+   </div>
+   The JS toggles aria-expanded, the --open class, hidden/inert and keeps
+   one panel open unless data-cui-accordion-multiple is present. */
+
+.cui-accordion {
+  border-top: 1px solid var(--cui-border);
+}
+
+.cui-accordion-item {
+  border-bottom: 1px solid var(--cui-border);
+}
+
+.cui-accordion-item__heading {
+  margin: 0;
+}
+
+.cui-accordion-item__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cui-space-3);
+  padding: var(--cui-space-4) 0;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cui-text);
+  cursor: pointer;
+}
+
+.cui-accordion-item__icon {
+  flex-shrink: 0;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  position: relative;
+  background: var(--cui-primary);
+  color: var(--cui-primary-contrast);
+  box-shadow: var(--cui-shadow-sm);
+  transition:
+    background-color var(--cui-duration) var(--cui-ease),
+    color var(--cui-duration) var(--cui-ease);
+}
+.cui-accordion-item__icon::before,
+.cui-accordion-item__icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.cui-accordion-item__icon::before {
+  width: 1.4rem;
+  height: 2px;
+}
+.cui-accordion-item__icon::after {
+  width: 2px;
+  height: 1.4rem;
+  transition: transform var(--cui-duration) var(--cui-ease);
+}
+.cui-accordion-item__trigger[aria-expanded='true'] .cui-accordion-item__icon {
+  background: var(--cui-accent);
+  color: var(--cui-accent-contrast);
+}
+.cui-accordion-item__trigger[aria-expanded='true'] .cui-accordion-item__icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+.cui-accordion-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--cui-duration) var(--cui-ease);
+}
+.cui-accordion-item__panel--open {
+  grid-template-rows: 1fr;
+}
+
+.cui-accordion-item__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+  color: var(--cui-text-muted);
+  font-size: 1.4rem;
+  line-height: 1.6;
+  transition: padding-bottom var(--cui-duration) var(--cui-ease);
+}
+.cui-accordion-item__panel--open .cui-accordion-item__panel-inner {
+  padding-bottom: var(--cui-space-4);
+}

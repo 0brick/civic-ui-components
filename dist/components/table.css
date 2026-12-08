@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Data table. Plain semantic <table>: no sorting/filtering JavaScript.
+   Use <caption> (visually hidden if the heading above already names it),
+   <th scope="col"> and <th scope="row">. Numeric cells get .cui-table__num.
+   ========================================================================== */
+
+.cui-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cui-border);
+  border-radius: var(--cui-radius-md);
+  background: var(--cui-surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+.cui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cui-table__caption {
+  text-align: left;
+  padding: var(--cui-space-3) var(--cui-space-4);
+  font-weight: 700;
+  color: var(--cui-heading);
+  border-bottom: 1px solid var(--cui-border);
+}
+
+.cui-table th,
+.cui-table td {
+  padding: var(--cui-space-3) var(--cui-space-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--cui-border);
+}
+
+.cui-table thead th {
+  background: var(--cui-bg-subtle);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cui-text-muted);
+  white-space: nowrap;
+}
+
+.cui-table tbody th {
+  font-weight: 600;
+  color: var(--cui-heading);
+}
+
+.cui-table tbody tr:last-child > * {
+  border-bottom: none;
+}
+
+.cui-table tbody tr:hover {
+  background: var(--cui-bg-subtle);
+}
+
+.cui-table__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.cui-table--compact th,
+.cui-table--compact td {
+  padding: var(--cui-space-2) var(--cui-space-3);
+}
+
+.cui-table--striped tbody tr:nth-child(even) {
+  background: var(--cui-bg-subtle);
+}
+
+/* A sticky header keeps the column labels visible in long tables. */
+.cui-table--sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* Highlight the row the user is currently working on. */
+.cui-table tr[aria-current='true'] {
+  background: var(--cui-bg-muted);
+}

@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Modal on native <dialog>. call CivicUI.openModal('id') (or dialog.showModal())
+   so the dialog gets the top layer, an inert background, native Escape and
+   native focus restoration. Never open it with only the `open` attribute.
+   ========================================================================== */
+
+.cui-modal {
+  width: calc(100% - 2 * var(--cui-space-4));
+  max-width: 620px;
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cui-radius-lg);
+  background: var(--cui-surface-raised);
+  color: var(--cui-text);
+  box-shadow: var(--cui-shadow-lg);
+  overflow: hidden;
+}
+
+.cui-modal[open] {
+  display: flex;
+  flex-direction: column;
+  animation: cui-modal-in var(--cui-duration) var(--cui-ease);
+}
+
+.cui-modal::backdrop {
+  background: rgba(0, 29, 53, 0.55);
+  animation: cui-backdrop-in var(--cui-duration) var(--cui-ease);
+}
+
+/* The page behind a modal dialog must not scroll. */
+body:has(dialog.cui-modal[open]) {
+  overflow: hidden;
+}
+
+.cui-modal--sm {
+  max-width: 420px;
+}
+.cui-modal--md {
+  max-width: 620px;
+}
+.cui-modal--lg {
+  max-width: 900px;
+}
+
+.cui-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cui-space-3);
+  padding: var(--cui-space-4) var(--cui-space-5);
+  border-bottom: 1px solid var(--cui-border);
+  flex-shrink: 0;
+}
+
+.cui-modal__title {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.cui-modal__body {
+  padding: var(--cui-space-5);
+  overflow-y: auto;
+}
+
+.cui-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--cui-space-3);
+  padding: var(--cui-space-4) var(--cui-space-5);
+  border-top: 1px solid var(--cui-border);
+  flex-shrink: 0;
+}
+.cui-modal__footer--start {
+  justify-content: flex-start;
+}
+.cui-modal__footer--center {
+  justify-content: center;
+}
+.cui-modal__footer--stretch > * {
+  flex: 1 1 0;
+}
+
+/* ---- Side drawer ----
+   <dialog class="cui-modal cui-modal--end">. Opens from the right and takes
+   the full viewport height; use --start for the left side. */
+
+.cui-modal--start,
+.cui-modal--end {
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(360px, 88vw);
+  margin-block: 0;
+  border-radius: 0;
+}
+
+.cui-modal--start {
+  margin-inline: 0 auto;
+}
+.cui-modal--end {
+  margin-inline: auto 0;
+}
+
+.cui-modal--start[open] {
+  animation-name: cui-drawer-in-left;
+}
+.cui-modal--end[open] {
+  animation-name: cui-drawer-in-right;
+}
+
+.cui-modal--start .cui-modal__body,
+.cui-modal--end .cui-modal__body {
+  padding: var(--cui-space-4);
+}
+
+@keyframes cui-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@keyframes cui-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cui-drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes cui-drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
